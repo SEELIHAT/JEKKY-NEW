@@ -17,12 +17,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>	
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="sport">
     <header class="header">
         <h1 class ="hfirst">Спортивные солнцезащитные очки для всех</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -51,7 +52,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 </div>
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
 
       
@@ -187,60 +211,34 @@ document.getElementById("huilo").addEventListener("click", function() {
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                        >
-                        <img class="carousel-image" id="photo65" src=".\image\sport2148 (1).png" alt="Image 65"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order65')">
-                        <img class="carousel-image" id="photo66" src=".\image\sport2148 (2).png" alt="Image 66"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order66')">
-                         <img class="carousel-image" id="photo67" src=".\image\sport2148 (3).png" alt="Image 67"
-                         onclick="sendMessageToWhatsApp('+79146209617', 'order67')">
-                        <img class="carousel-image" id="photo68" src=".\image\sport2148 (4).png" alt="Image 68"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order68')">
-                        <img class="carousel-image" id="photo69" src=".\image\sport2148 (5).png" alt="Image 69"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order69')">
-                        <img class="carousel-image" id="photo70" src=".\image\sport2148 (6).png" alt="Image 70"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order70')">
-                        <img class="carousel-image" id="photo71" src=".\image\sport2148 (7).png" alt="Image 71"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order71')">
-                        <img class="carousel-image" id="photo72" src=".\image\sport2148 (8).png" alt="Image 72"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order72')">
-                        <img class="carousel-image" id="photo73" src=".\image\sport2148 (9).png" alt="Image 73"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order73')">
-                        <img class="carousel-image" id="photo74" src=".\image\sport2148 (10).png" alt="Image 74"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order74')">    
-                        <img class="carousel-image" id="photo75" src=".\image\sport2148 (11).png" alt="Image 75"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order75')">
-                        <img class="carousel-image" id="photo76" src=".\image\sport2148 (12).png" alt="Image 76"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order76')">
-                        <img class="carousel-image" id="photo77" src=".\image\sport2148 (13).png" alt="Image 77"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order77')">
-                        <img class="carousel-image" id="photo78" src=".\image\sport2148 (14).png" alt="Image 78"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order78')">
-                        <img class="carousel-image" id="photo79" src=".\image\sport2148 (15).png" alt="Image 79"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order79')">   
-                        <img class="carousel-image" id="photo80" src=".\image\sport2148 (16).png" alt="Image 80"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order80')">
-                        <img class="carousel-image" id="photo81" src=".\image\sport2148 (17).png" alt="Image 81"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order81')">   
-                        <img class="carousel-image" id="photo82" src=".\image\sport2148 (18).png" alt="Image 82"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order82')">
-                        <img class="carousel-image" id="photo83" src=".\image\sport2148 (19).png" alt="Image 83"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order83')">
-                        <img class="carousel-image" id="photo84" src=".\image\sport2148 (20).png" alt="Image 84"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order84')">
-                        <img class="carousel-image" id="photo85" src=".\image\sport2148 (21).png" alt="Image 85"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order85')">   
-                        <img class="carousel-image" id="photo86" src=".\image\sport2148 (22).png" alt="Image 86"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order86')">
-                        <img class="carousel-image" id="photo87" src=".\image\sport2148 (23).png" alt="Image 87"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order87')">   
-                        <img class="carousel-image" id="photo88" src=".\image\sport2148 (24).png" alt="Image 88"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order88')">
-                        <img class="carousel-image" id="photo89" src=".\image\sport2148 (25).png" alt="Image 89"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order89')">
-                        <img class="carousel-image" id="photo90" src=".\image\sport2148 (26).png" alt="Image 90"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order90')">
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1"
+                         data-model="1">
+                        <img class="carousel-image" id="photo65" src=".\image\sport2148 (1).png" alt="Image 65 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo66" src=".\image\sport2148 (2).png" alt="Image 66 — модель 3" data-model="3">
+                         <img class="carousel-image" id="photo67" src=".\image\sport2148 (3).png" alt="Image 67 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo68" src=".\image\sport2148 (4).png" alt="Image 68 — модель 5" data-model="5">
+                        <img class="carousel-image" id="photo69" src=".\image\sport2148 (5).png" alt="Image 69 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo70" src=".\image\sport2148 (6).png" alt="Image 70 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo71" src=".\image\sport2148 (7).png" alt="Image 71 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo72" src=".\image\sport2148 (8).png" alt="Image 72 — модель 9" data-model="9">
+                        <img class="carousel-image" id="photo73" src=".\image\sport2148 (9).png" alt="Image 73 — модель 10" data-model="10">
+                        <img class="carousel-image" id="photo74" src=".\image\sport2148 (10).png" alt="Image 74 — модель 11" data-model="11">    
+                        <img class="carousel-image" id="photo75" src=".\image\sport2148 (11).png" alt="Image 75 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo76" src=".\image\sport2148 (12).png" alt="Image 76 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo77" src=".\image\sport2148 (13).png" alt="Image 77 — модель 14" data-model="14">
+                        <img class="carousel-image" id="photo78" src=".\image\sport2148 (14).png" alt="Image 78 — модель 15" data-model="15">
+                        <img class="carousel-image" id="photo79" src=".\image\sport2148 (15).png" alt="Image 79 — модель 16" data-model="16">   
+                        <img class="carousel-image" id="photo80" src=".\image\sport2148 (16).png" alt="Image 80 — модель 17" data-model="17">
+                        <img class="carousel-image" id="photo81" src=".\image\sport2148 (17).png" alt="Image 81 — модель 18" data-model="18">   
+                        <img class="carousel-image" id="photo82" src=".\image\sport2148 (18).png" alt="Image 82 — модель 19" data-model="19">
+                        <img class="carousel-image" id="photo83" src=".\image\sport2148 (19).png" alt="Image 83 — модель 20" data-model="20">
+                        <img class="carousel-image" id="photo84" src=".\image\sport2148 (20).png" alt="Image 84 — модель 21" data-model="21">
+                        <img class="carousel-image" id="photo85" src=".\image\sport2148 (21).png" alt="Image 85 — модель 22" data-model="22">   
+                        <img class="carousel-image" id="photo86" src=".\image\sport2148 (22).png" alt="Image 86 — модель 23" data-model="23">
+                        <img class="carousel-image" id="photo87" src=".\image\sport2148 (23).png" alt="Image 87 — модель 24" data-model="24">   
+                        <img class="carousel-image" id="photo88" src=".\image\sport2148 (24).png" alt="Image 88 — модель 25" data-model="25">
+                        <img class="carousel-image" id="photo89" src=".\image\sport2148 (25).png" alt="Image 89 — модель 26" data-model="26">
+                        <img class="carousel-image" id="photo90" src=".\image\sport2148 (26).png" alt="Image 90 — модель 27" data-model="27">
                             <p id="order65" >Номер заказа : 65 Спортивные солнцезащитные очки. Цена 1200 руб..Мы надеемся, что вы быстро ответите.</p>
                             <p id="order66" >Номер заказа : 66 Спортивные солнцезащитные очки. Цена 1200 руб..Мы надеемся, что вы быстро ответите.</p>
                             <p id="order67">Номер заказа : 67 Спортивные солнцезащитные очки. Цена 1200 руб..Мы надеемся, что вы быстро ответите.</p>
@@ -372,6 +370,7 @@ document.getElementById("huilo").addEventListener("click", function() {
                     <div class="slidesport"><img class="slideimg"  src=".\image\sport2148 (6).png" alt="Slide 6"></div>
                     </div></div>
                
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

@@ -17,12 +17,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="dioptria">
     <header class="header">
         <h1 class ="hfirst">Женские оптические очки</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -51,7 +52,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 </div>
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
      
       
@@ -193,60 +217,34 @@
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                       >
-                        <img class="carousel-image" id="photo135" src=".\image\dioptria2001 (20).png" alt="Image 135"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order135')">
-                        <img class="carousel-image" id="photo136" src=".\image\dioptria2001 (21).png" alt="Image 136"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order136')">
-                         <img class="carousel-image" id="photo137" src=".\image\dioptria2001 (22).png" alt="Image 137"
-                         onclick="sendMessageToWhatsApp('+79146209617', 'order137')">
-                        <img class="carousel-image" id="photo138" src=".\image\dioptria2001 (23).png" alt="Image 138"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order138')">
-                        <img class="carousel-image" id="photo139" src=".\image\dioptria2001 (24).png" alt="Image 139"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order139')">
-                        <img class="carousel-image" id="photo140" src=".\image\dioptria2001 (26).png" alt="Image 140"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order140')">
-                        <img class="carousel-image" id="photo141" src=".\image\dioptria2001 (7).png" alt="Image 141"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order141')">
-                        <img class="carousel-image" id="photo142" src=".\image\dioptria2001 (8).png" alt="Image 142"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order142')">
-                        <img class="carousel-image" id="photo143" src=".\image\dioptria2001 (9).png" alt="Image 143"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order143')">
-                        <img class="carousel-image" id="photo144" src=".\image\dioptria2001 (10).png" alt="Image 144"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order144')">    
-                        <img class="carousel-image" id="photo145" src=".\image\dioptria2001 (11).png" alt="Image 145"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order145')">
-                        <img class="carousel-image" id="photo146" src=".\image\dioptria2001 (12).png" alt="Image 146"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order146')">
-                        <img class="carousel-image" id="photo147" src=".\image\dioptria2001 (13).png" alt="Image 147"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order147')">
-                        <img class="carousel-image" id="photo148" src=".\image\dioptria2001 (14).png" alt="Image 148"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order148')">
-                        <img class="carousel-image" id="photo149" src=".\image\dioptria2001 (15).png" alt="Image 149"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order149')">   
-                        <img class="carousel-image" id="photo150" src=".\image\dioptria2001 (16).png" alt="Image 150"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order150')">
-                        <img class="carousel-image" id="photo151" src=".\image\dioptria2001 (17).png" alt="Image 151"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order151')">   
-                        <img class="carousel-image" id="photo152" src=".\image\dioptria2001 (18).png" alt="Image 152"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order152')">
-                        <img class="carousel-image" id="photo153" src=".\image\dioptria2001 (19).png" alt="Image 153"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order153')">
-                        <img class="carousel-image" id="photo154" src=".\image\dioptria2001 (20).png" alt="Image 154"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order154')">
-                        <img class="carousel-image" id="photo155" src=".\image\dioptria2001 (21).png" alt="Image 155"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order155')">   
-                        <img class="carousel-image" id="photo156" src=".\image\dioptria2001 (22).png" alt="Image 156"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order156')">
-                        <img class="carousel-image" id="photo157" src=".\image\dioptria2001 (23).png" alt="Image 157"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order157')">   
-                        <img class="carousel-image" id="photo158" src=".\image\dioptria2001 (24).png" alt="Image 158"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order158')">
-                        <img class="carousel-image" id="photo159" src=".\image\dioptria2001 (25).png" alt="Image 159"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order159')">
-                        <img class="carousel-image" id="photo160" src=".\image\dioptria2001 (26).png" alt="Image 160"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order160')">
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1"
+                        data-model="1">
+                        <img class="carousel-image" id="photo135" src=".\image\dioptria2001 (20).png" alt="Image 135 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo136" src=".\image\dioptria2001 (21).png" alt="Image 136 — модель 3" data-model="3">
+                         <img class="carousel-image" id="photo137" src=".\image\dioptria2001 (22).png" alt="Image 137 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo138" src=".\image\dioptria2001 (23).png" alt="Image 138 — модель 5" data-model="5">
+                        <img class="carousel-image" id="photo139" src=".\image\dioptria2001 (24).png" alt="Image 139 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo140" src=".\image\dioptria2001 (26).png" alt="Image 140 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo141" src=".\image\dioptria2001 (7).png" alt="Image 141 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo142" src=".\image\dioptria2001 (8).png" alt="Image 142 — модель 9" data-model="9">
+                        <img class="carousel-image" id="photo143" src=".\image\dioptria2001 (9).png" alt="Image 143 — модель 10" data-model="10">
+                        <img class="carousel-image" id="photo144" src=".\image\dioptria2001 (10).png" alt="Image 144 — модель 11" data-model="11">    
+                        <img class="carousel-image" id="photo145" src=".\image\dioptria2001 (11).png" alt="Image 145 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo146" src=".\image\dioptria2001 (12).png" alt="Image 146 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo147" src=".\image\dioptria2001 (13).png" alt="Image 147 — модель 14" data-model="14">
+                        <img class="carousel-image" id="photo148" src=".\image\dioptria2001 (14).png" alt="Image 148 — модель 15" data-model="15">
+                        <img class="carousel-image" id="photo149" src=".\image\dioptria2001 (15).png" alt="Image 149 — модель 16" data-model="16">   
+                        <img class="carousel-image" id="photo150" src=".\image\dioptria2001 (16).png" alt="Image 150 — модель 17" data-model="17">
+                        <img class="carousel-image" id="photo151" src=".\image\dioptria2001 (17).png" alt="Image 151 — модель 18" data-model="18">   
+                        <img class="carousel-image" id="photo152" src=".\image\dioptria2001 (18).png" alt="Image 152 — модель 19" data-model="19">
+                        <img class="carousel-image" id="photo153" src=".\image\dioptria2001 (19).png" alt="Image 153 — модель 20" data-model="20">
+                        <img class="carousel-image" id="photo154" src=".\image\dioptria2001 (20).png" alt="Image 154 — модель 21" data-model="21">
+                        <img class="carousel-image" id="photo155" src=".\image\dioptria2001 (21).png" alt="Image 155 — модель 22" data-model="22">   
+                        <img class="carousel-image" id="photo156" src=".\image\dioptria2001 (22).png" alt="Image 156 — модель 23" data-model="23">
+                        <img class="carousel-image" id="photo157" src=".\image\dioptria2001 (23).png" alt="Image 157 — модель 24" data-model="24">   
+                        <img class="carousel-image" id="photo158" src=".\image\dioptria2001 (24).png" alt="Image 158 — модель 25" data-model="25">
+                        <img class="carousel-image" id="photo159" src=".\image\dioptria2001 (25).png" alt="Image 159 — модель 26" data-model="26">
+                        <img class="carousel-image" id="photo160" src=".\image\dioptria2001 (26).png" alt="Image 160 — модель 27" data-model="27">
                             <p id="order135" >Номер заказа : 135 Женские оптические очки. Цена 950 руб.Мы надеемся, что вы быстро ответите.</p>
                             <p id="order136" >Номер заказа : 136 Женские оптические очки. Цена 950 руб.Мы надеемся, что вы быстро ответите.</p>
                             <p id="order137">Номер заказа : 137 Женские оптические очки. Цена 950 руб.Мы надеемся, что вы быстро ответите.</p>
@@ -377,6 +375,7 @@
                     <div class="slide"><img class="slideimg"  src=".\image\vs999(11).png" alt="Slide 6"></div>
                     </div></div>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

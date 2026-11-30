@@ -49,3 +49,8 @@
  .basket-actions{grid-template-columns:1fr}
  .choose-current-button{font-size:14px;padding:9px 14px}
 }
+
+/* Shared basket integration for all Jekky pages */
+.jekky-nav{position:relative;z-index:2000}
+.basket-added{background:#176b3a!important;color:#fff!important}
+button.buttt{cursor:pointer}

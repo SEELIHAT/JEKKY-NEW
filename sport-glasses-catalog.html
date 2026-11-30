@@ -17,12 +17,13 @@
 <script src="catalog.js" defer></script>
 <script src="jekky.js" defer></script>
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="sportduo">
     <header class="header">
         <h1 class ="hfirst h1">Солнцезащитные очки для активной жизни</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -51,7 +52,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 </div>
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
      
     <main>   
@@ -187,156 +211,156 @@
      
         <div class="photobar">
           <div>
-            <img id="photo301" src=".\image\sportiv22 (1).jpg">
+            <img id="photo301" src=".\image\sportiv22 (1).jpg" data-model="1" alt="Модель 1">
             <div class="gat">
-              <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order1')">Заказать</button>
+              <button class="buttt" id="button1" data-model="1">Заказать</button>
                 <p class="order" id="order1">#LG0098<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (2).jpg">
+            <img id="photo301" src=".\image\sportiv22 (2).jpg" data-model="2" alt="Модель 2">
             <div class="gat">
-              <button class="buttt" id="button2" onclick="sendMessageToWhatsApp('+79146209617', 'order2')">Заказать</button>
+              <button class="buttt" id="button2" data-model="2">Заказать</button>
                 <p class="order" id="order2">#LG0099<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (3).jpg">
+            <img id="photo301" src=".\image\sportiv22 (3).jpg" data-model="3" alt="Модель 3">
             <div class="gat">
-              <button class="buttt" id="button3" onclick="sendMessageToWhatsApp('+79146209617', 'order3')">Заказать</button>
+              <button class="buttt" id="button3" data-model="3">Заказать</button>
                 <p class="order" id="order3">#LG00100<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (4).jpg">
+            <img id="photo301" src=".\image\sportiv22 (4).jpg" data-model="4" alt="Модель 4">
             <div class="gat">
-              <button class="buttt" id="button4" onclick="sendMessageToWhatsApp('+79146209617', 'order4')">Заказать</button>
+              <button class="buttt" id="button4" data-model="4">Заказать</button>
                 <p class="order" id="order4">#LG00101<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (5).jpg">
+            <img id="photo301" src=".\image\sportiv22 (5).jpg" data-model="5" alt="Модель 5">
             <div class="gat">
-              <button class="buttt" id="button5" onclick="sendMessageToWhatsApp('+79146209617', 'order5')">Заказать</button>
+              <button class="buttt" id="button5" data-model="5">Заказать</button>
                 <p class="order" id="order5">#LG00102<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (6).jpg">
+            <img id="photo301" src=".\image\sportiv22 (6).jpg" data-model="6" alt="Модель 6">
             <div class="gat">
-              <button class="buttt" id="button6" onclick="sendMessageToWhatsApp('+79146209617', 'order6')">Заказать</button>
+              <button class="buttt" id="button6" data-model="6">Заказать</button>
                 <p class="order" id="order6">#LG00103<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (7).jpg">
+            <img id="photo301" src=".\image\sportiv22 (7).jpg" data-model="7" alt="Модель 7">
             <div class="gat">
-              <button class="buttt" id="button7" onclick="sendMessageToWhatsApp('+79146209617', 'order7')">Заказать</button>
+              <button class="buttt" id="button7" data-model="7">Заказать</button>
                 <p class="order" id="order7">#LG00104<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (8).jpg">
+            <img id="photo301" src=".\image\sportiv22 (8).jpg" data-model="8" alt="Модель 8">
             <div class="gat">
-              <button class="buttt" id="button8" onclick="sendMessageToWhatsApp('+79146209617', 'order8')">Заказать</button>
+              <button class="buttt" id="button8" data-model="8">Заказать</button>
                 <p class="order" id="order8">#LG00105<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (9).jpg">
+            <img id="photo301" src=".\image\sportiv22 (9).jpg" data-model="9" alt="Модель 9">
             <div class="gat">
-              <button class="buttt" id="button9" onclick="sendMessageToWhatsApp('+79146209617', 'order9')">Заказать</button>
+              <button class="buttt" id="button9" data-model="9">Заказать</button>
                 <p class="order" id="order9">#LG00106<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (10).jpg">
+            <img id="photo301" src=".\image\sportiv22 (10).jpg" data-model="10" alt="Модель 10">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="10">Заказать</button>
                 <p class="order" id="order10">#LG00107<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (11).jpg">
+            <img id="photo301" src=".\image\sportiv22 (11).jpg" data-model="11" alt="Модель 11">
             <div class="gat">
-              <button class="buttt" id="button11" onclick="sendMessageToWhatsApp('+79146209617', 'order11')">Заказать</button>
+              <button class="buttt" id="button11" data-model="11">Заказать</button>
                 <p class="order" id="order11">#LG00108<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (12).jpg">
+            <img id="photo301" src=".\image\sportiv22 (12).jpg" data-model="12" alt="Модель 12">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="12">Заказать</button>
                 <p class="order" id="order10">#LG00109<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (13).jpg">
+            <img id="photo301" src=".\image\sportiv22 (13).jpg" data-model="13" alt="Модель 13">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="13">Заказать</button>
                 <p class="order" id="order10">#LG00110<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (14).jpg">
+            <img id="photo301" src=".\image\sportiv22 (14).jpg" data-model="14" alt="Модель 14">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="14">Заказать</button>
                 <p class="order" id="order10">#LG00111<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (15).jpg">
+            <img id="photo301" src=".\image\sportiv22 (15).jpg" data-model="15" alt="Модель 15">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="15">Заказать</button>
                 <p class="order" id="order10">#LG00112<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (16).jpg">
+            <img id="photo301" src=".\image\sportiv22 (16).jpg" data-model="16" alt="Модель 16">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="16">Заказать</button>
                 <p class="order" id="order10">#LG00113<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (17).jpg">
+            <img id="photo301" src=".\image\sportiv22 (17).jpg" data-model="17" alt="Модель 17">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="17">Заказать</button>
                 <p class="order" id="order10">#LG00114<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (18).jpg">
+            <img id="photo301" src=".\image\sportiv22 (18).jpg" data-model="18" alt="Модель 18">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="18">Заказать</button>
                 <p class="order" id="order10">#LG00115<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (19).jpg">
+            <img id="photo301" src=".\image\sportiv22 (19).jpg" data-model="19" alt="Модель 19">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="19">Заказать</button>
                 <p class="order" id="order10">#LG00116<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (20).jpg">
+            <img id="photo301" src=".\image\sportiv22 (20).jpg" data-model="20" alt="Модель 20">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="20">Заказать</button>
                 <p class="order" id="order10">#LG00117<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (21).jpg">
+            <img id="photo301" src=".\image\sportiv22 (21).jpg" data-model="21" alt="Модель 21">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="21">Заказать</button>
                 <p class="order" id="order10">#LG00118<br>Цена:1350 руб.</p>
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\sportiv22 (22).jpg">
+            <img id="photo301" src=".\image\sportiv22 (22).jpg" data-model="22" alt="Модель 22">
             <div class="gat">
-              <button class="buttt" id="button10" onclick="sendMessageToWhatsApp('+79146209617', 'order10')">Заказать</button>
+              <button class="buttt" id="button10" data-model="22">Заказать</button>
                 <p class="order" id="order10">#LG00119<br>Цена:1350 руб.</p>
             </div>
           </div>
@@ -404,6 +428,7 @@
               
               </footer>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

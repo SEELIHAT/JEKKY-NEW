@@ -15,12 +15,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>	
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="dioptriaman">
     <header class="header">
         <h1 class ="hfirst">Оптические очки мужские</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -49,7 +50,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
 
      
@@ -179,39 +203,24 @@
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                        >
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1"
+                         data-model="1">
                         
-                        <img class="carousel-image" id="photo161" src=".\image\vs8899 (2).png" alt="Image 161"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order161')">
-                        <img class="carousel-image" id="photo162" src=".\image\vs8899 (3).png" alt="Image 162"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order162')">
-                        <img class="carousel-image" id="photo163" src=".\image\vs8899 (4).png" alt="Image 163"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order163')">
-                        <img class="carousel-image" id="photo164" src=".\image\vs8899 (5).png" alt="Image 164"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order164')">    
-                        <img class="carousel-image" id="photo165" src=".\image\vs8899 (6).png" alt="Image 165"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order165')">
-                        <img class="carousel-image" id="photo166" src=".\image\vs8899 (7).png" alt="Image 166"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order166')">
-                        <img class="carousel-image" id="photo167" src=".\image\vs8899 (8).png" alt="Image 167"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order167')">
-                        <img class="carousel-image" id="photo168" src=".\image\vs8899 (9).png" alt="Image 168"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order168')">
-                        <img class="carousel-image" id="photo169" src=".\image\vs8899 (10).png" alt="Image 169"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order169')">
-                            <img class="carousel-image" id="photo170" src=".\image\vs8899 (11).png" alt="Image 170"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order170')">    
-                        <img class="carousel-image" id="photo171" src=".\image\vs8899 (12).png" alt="Image 171"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order171')">
-                        <img class="carousel-image" id="photo172" src=".\image\vs8899 (13).png" alt="Image 172"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order172')">
-                        <img class="carousel-image" id="photo173" src=".\image\vs8899 (14).png" alt="Image 173"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order173')">
-                        <img class="carousel-image" id="photo174" src=".\image\vs8899 (15).png" alt="Image 174"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order174')">
-                        <img class="carousel-image" id="photo175" src=".\image\vs8899 (16).png" alt="Image 175"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order175')">      
+                        <img class="carousel-image" id="photo161" src=".\image\vs8899 (2).png" alt="Image 161 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo162" src=".\image\vs8899 (3).png" alt="Image 162 — модель 3" data-model="3">
+                        <img class="carousel-image" id="photo163" src=".\image\vs8899 (4).png" alt="Image 163 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo164" src=".\image\vs8899 (5).png" alt="Image 164 — модель 5" data-model="5">    
+                        <img class="carousel-image" id="photo165" src=".\image\vs8899 (6).png" alt="Image 165 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo166" src=".\image\vs8899 (7).png" alt="Image 166 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo167" src=".\image\vs8899 (8).png" alt="Image 167 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo168" src=".\image\vs8899 (9).png" alt="Image 168 — модель 9" data-model="9">
+                        <img class="carousel-image" id="photo169" src=".\image\vs8899 (10).png" alt="Image 169 — модель 10" data-model="10">
+                            <img class="carousel-image" id="photo170" src=".\image\vs8899 (11).png" alt="Image 170 — модель 11" data-model="11">    
+                        <img class="carousel-image" id="photo171" src=".\image\vs8899 (12).png" alt="Image 171 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo172" src=".\image\vs8899 (13).png" alt="Image 172 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo173" src=".\image\vs8899 (14).png" alt="Image 173 — модель 14" data-model="14">
+                        <img class="carousel-image" id="photo174" src=".\image\vs8899 (15).png" alt="Image 174 — модель 15" data-model="15">
+                        <img class="carousel-image" id="photo175" src=".\image\vs8899 (16).png" alt="Image 175 — модель 16" data-model="16">      
                             <p id="order161" >Номер заказа : 161 Мужские оптические очки. Цена 950 руб..Мы надеемся, что вы быстро ответите.</p>
                             <p id="order162" >Номер заказа : 162 Мужские оптические очки. Цена 950 руб..Мы надеемся, что вы быстро ответите.</p>
                             <p id="order163">Номер заказа : 163 Мужские оптические очки. Цена 950 руб..Мы надеемся, что вы быстро ответите.</p>
@@ -330,6 +339,7 @@
                     <div class="slidesport"><img class="slideimg"  src=".\image\vs8899 (6).png" alt="Slide 6"></div>
                     </div></div>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

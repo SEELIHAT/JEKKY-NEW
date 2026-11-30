@@ -16,12 +16,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>	
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="lage">
     <header class="header">
         <h1 class ="hfirst">Классические солнцезащитные очки для мужчин.</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -48,9 +49,32 @@
                
 </div>
 </div>
-              <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
+              
 </div>
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
 
       <aside class="asidewoman">
@@ -182,36 +206,22 @@ document.getElementById("huilo").addEventListener("click", function() {
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                        >
-                        <img class="carousel-image" id="photo50" src=".\image\pt7001 (1).png" alt="Image 50"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order50')">
-                        <img class="carousel-image" id="photo52" src=".\image\pt7001 (2).png" alt="Image 52"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order52')">
-                         <img class="carousel-image" id="photo53" src=".\image\pt7001 (3).png" alt="Image 53"
-                         onclick="sendMessageToWhatsApp('+79146209617', 'order53')">
-                        <img class="carousel-image" id="photo54" src=".\image\pt7001 (4).png" alt="Image 54"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order54')">
-                        <img class="carousel-image" id="photo55" src=".\image\pt7001 (5).png" alt="Image 55"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order55')">
-                        <img class="carousel-image" id="photo56" src=".\image\pt7001 (6).png" alt="Image 56"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order56')">
-                        <img class="carousel-image" id="photo57" src=".\image\pt7001 (7).png" alt="Image 57"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order57')">
-                        <img class="carousel-image" id="photo58" src=".\image\pt7001 (8).png" alt="Image 58"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order58')">
-                        <img class="carousel-image" id="photo59" src=".\image\pt7001 (9).png" alt="Image 59"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order59')">
-                        <img class="carousel-image" id="photo60" src=".\image\pt7001 (10).png" alt="Image 60"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order60')">    
-                        <img class="carousel-image" id="photo61" src=".\image\pt7001 (11).png" alt="Image 61"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order61')">
-                        <img class="carousel-image" id="photo62" src=".\image\pt7001 (12).png" alt="Image 62"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order62')">
-                        <img class="carousel-image" id="photo63" src=".\image\pt7001 (13).png" alt="Image 63"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order63')">
-                        <img class="carousel-image" id="photo64" src=".\image\pt7001 (14).png" alt="Image 64"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order64')">
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1"
+                         data-model="1">
+                        <img class="carousel-image" id="photo50" src=".\image\pt7001 (1).png" alt="Image 50 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo52" src=".\image\pt7001 (2).png" alt="Image 52 — модель 3" data-model="3">
+                         <img class="carousel-image" id="photo53" src=".\image\pt7001 (3).png" alt="Image 53 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo54" src=".\image\pt7001 (4).png" alt="Image 54 — модель 5" data-model="5">
+                        <img class="carousel-image" id="photo55" src=".\image\pt7001 (5).png" alt="Image 55 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo56" src=".\image\pt7001 (6).png" alt="Image 56 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo57" src=".\image\pt7001 (7).png" alt="Image 57 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo58" src=".\image\pt7001 (8).png" alt="Image 58 — модель 9" data-model="9">
+                        <img class="carousel-image" id="photo59" src=".\image\pt7001 (9).png" alt="Image 59 — модель 10" data-model="10">
+                        <img class="carousel-image" id="photo60" src=".\image\pt7001 (10).png" alt="Image 60 — модель 11" data-model="11">    
+                        <img class="carousel-image" id="photo61" src=".\image\pt7001 (11).png" alt="Image 61 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo62" src=".\image\pt7001 (12).png" alt="Image 62 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo63" src=".\image\pt7001 (13).png" alt="Image 63 — модель 14" data-model="14">
+                        <img class="carousel-image" id="photo64" src=".\image\pt7001 (14).png" alt="Image 64 — модель 15" data-model="15">
                        
                        
                             <p id="order50" >Номер заказа : 50 Мужские солнцезащитные очки. Цена 1000 руб..Мы надеемся, что вы быстро ответите.</p>
@@ -332,6 +342,7 @@ document.getElementById("huilo").addEventListener("click", function() {
                     <div class="slidesport"><img class="slideimg"  src=".\image\dt7001 (6).png" alt="Slide 6"></div>
                     </div></div>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

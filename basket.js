@@ -1,159 +1,117 @@
 (() => {
   "use strict";
 
+  const STORAGE_KEY = "jekky_shared_basket_v2";
+  const WHATSAPP_NUMBER = "79146209617";
+  const MAX_MODEL = 150;
+  const $ = id => document.getElementById(id);
 
-// ======================================
-// J E K K Y   P R I C E   S E T T I N G S
-// ======================================
-
-function priceFor(model) {
-
-    if (model >= 1 && model <= 24) {
-        return 1250;
-
-    } else if (model >= 25 && model <= 55) {
-        return 1250;
-
-    } else if (model >= 56 && model <= 78) {
-        return 1550;
-
-    } else if (model >= 79 && model <= 100) {
-        return 1800;
-
-    } else if (model >= 101 && model <= 120) {
-        return 2000;
-
-    } else if (model >= 121 && model <= 150) {
-        return 2200;
-
-    } else if (model >= 151 && model <= 200) {
-        return 2500;
-
-    } else {
-        return 2800;
-    }
-}
-
-  const STORAGE_KEY = "jekky_womens_sunglasses_basket_v1";
-  const WHATSAPP_NUMBER = "79315908599";
-  const $ = (id) => document.getElementById(id);
+  function pageKey() {
+    const file = (location.pathname.split("/").pop() || "jekky")
+      .replace(/\.html?$/i, "").replace(/-(choose|catalog)$/i, "");
+    return file || "jekky";
+  }
+  function pageTitle() {
+    const h1 = document.querySelector("h1");
+    return (h1?.textContent || document.title || pageKey()).trim();
+  }
+  function priceFor(model) {
+    if (model <= 55) return 1350;
+    if (model <= 78) return 1550;
+    if (model <= 100) return 1800;
+    if (model <= 120) return 2000;
+    if (model <= 150) return 2200;
+    return 2800;
+  }
 
   let basket = [];
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let rawSaved = localStorage.getItem(STORAGE_KEY);
+    if (!rawSaved) {
+      const legacy = JSON.parse(localStorage.getItem("jekky_womens_sunglasses_basket_v1") || "[]");
+      if (Array.isArray(legacy) && legacy.length) {
+        rawSaved = JSON.stringify(legacy.map(x => ({
+          key: `womans-polarized:${Number(x.model)}`,
+          model: Number(x.model), qty: Number(x.qty) || 1,
+          category: "Женские поляризованные очки",
+          image: `./image/womanspolar (${Number(x.model)}).png`,
+          alt: `Женские поляризованные очки — модель ${Number(x.model)}`
+        })));
+      }
+    }
+    const saved = JSON.parse(rawSaved || "[]");
     if (Array.isArray(saved)) basket = saved.filter(x =>
       x && Number.isInteger(Number(x.model)) && Number(x.model) >= 1 &&
-      Number(x.model) <= 26 && Number.isInteger(Number(x.qty)) && Number(x.qty) > 0
-    ).map(x => ({ model: Number(x.model), qty: Math.min(20, Number(x.qty)) }));
+      Number(x.model) <= MAX_MODEL && Number.isInteger(Number(x.qty)) &&
+      Number(x.qty) >= 1
+    ).map(x => ({
+      key: String(x.key || `${x.category || "jekky"}:${Number(x.model)}`),
+      model: Number(x.model),
+      qty: Math.min(20, Number(x.qty)),
+      category: String(x.category || "Jekky"),
+      image: String(x.image || ""),
+      alt: String(x.alt || "")
+    }));
   } catch (_) { basket = []; }
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(basket)); } catch (_) {}
   }
+  function totalCount() { return basket.reduce((n, x) => n + x.qty, 0); }
+  function totalPrice() { return basket.reduce((n, x) => n + priceFor(x.model) * x.qty, 0); }
+  function formatPrice(n) { return Number(n).toLocaleString("ru-RU") + " руб."; }
 
-  function totalCount() {
-    return basket.reduce((sum, item) => sum + item.qty, 0);
+  function setStatus(message, type = "") {
+    const el = $("basket-status");
+    if (!el) return;
+    el.textContent = message;
+    el.className = `basket-status ${type}`;
   }
 
   function render() {
     const count = $("basket-count");
     const list = $("basket-items");
-    const total = basket.reduce(
-    (sum, item) => sum + item.qty * priceFor(item.model),
-    0
-);
+    const total = $("basket-total");
     if (count) count.textContent = String(totalCount());
-    if ($("basket-total")) $("basket-total").textContent = total.toLocaleString("ru-RU") + " руб.";
+    if (total) total.textContent = formatPrice(totalPrice());
     if (!list) return;
-
+    list.replaceChildren();
     if (!basket.length) {
-      list.innerHTML = '<p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p>';
+      const empty = document.createElement("p");
+      empty.className = "basket-empty";
+      empty.textContent = "Корзина пока пуста. Выберите понравившиеся очки.";
+      list.append(empty);
       return;
     }
-
-    list.replaceChildren();
     basket.forEach(item => {
       const row = document.createElement("div");
       row.className = "basket-item";
       const img = document.createElement("img");
-      img.src = `./image/womans(${item.model}).png`;
-      img.alt = `Модель ${item.model}`;
+      if (item.image) img.src = item.image;
+      img.alt = item.alt || `Модель ${item.model}`;
       img.loading = "lazy";
 
       const info = document.createElement("div");
       info.className = "basket-item-info";
       const name = document.createElement("strong");
-      name.textContent = `Женские очки — модель ${item.model}`;
+      name.textContent = `${item.category} — модель ${item.model}`;
       const price = document.createElement("span");
-     const unitPrice = priceFor(item.model);
-
-price.textContent =
-    `${unitPrice.toLocaleString("ru-RU")} руб. × ${item.qty} = ${(unitPrice * item.qty).toLocaleString("ru-RU")} руб.`;
+      const unit = priceFor(item.model);
+      price.textContent = `${formatPrice(unit)} × ${item.qty} = ${formatPrice(unit * item.qty)}`;
       info.append(name, price);
 
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "basket-remove";
       remove.textContent = "Удалить";
-      remove.setAttribute("aria-label", `Удалить модель ${item.model}`);
       remove.addEventListener("click", () => {
-        basket = basket.filter(x => x.model !== item.model);
-        save(); render();
-        setStatus("Товар удалён из корзины.", "success");
+        basket = basket.filter(x => x.key !== item.key);
+        save(); render(); setStatus("Товар удалён из корзины.", "success");
       });
-
       row.append(img, info, remove);
       list.append(row);
     });
   }
-
-  function setStatus(message, type) {
-    const status = $("basket-status");
-    if (!status) return;
-    status.textContent = message;
-    status.className = `basket-status ${type || ""}`;
-  }
-
-  function currentModel() {
-    return Math.max(1, Math.min(26, Number(window.currentSlide) || 1));
-  }
-
-  function addCurrentModel() {
-    const model = currentModel();
-    const existing = basket.find(x => x.model === model);
-    if (existing) existing.qty = Math.min(20, existing.qty + 1);
-    else basket.push({ model, qty: 1 });
-    save(); render();
-    const feedback = $("choose-feedback");
-    if (feedback) {
-      feedback.textContent = `✓ Модель ${model} добавлена в корзину`;
-      feedback.classList.add("is-visible");
-    }
-    const toggle = $("basket-toggle");
-    if (toggle) toggle.classList.add("basket-has-items");
-  }
-
- 
-function buildOrderText() {
-
-    const lines = basket.map(item => {
-        const price = priceFor(item.model);
-        const lineTotal = price * item.qty;
-
-        return `Модель ${item.model} — ${item.qty} шт. × ${price} руб. = ${lineTotal} руб.`;
-    });
-
-    const total = basket.reduce(
-        (sum, item) => sum + item.qty * priceFor(item.model),
-        0
-    );
-
-    const name = $("customer-name")?.value.trim() || "Не указано";
-    const contact = $("customer-contact")?.value.trim() || "Не указан";
-
-    return `Здравствуйте! Хочу оформить заказ в Jekky.\n\n${lines.join("\n")}\n\nИтого: ${total} руб.\nИмя: ${name}\nКонтакт: ${contact}`;
-}
-
 
   function openBasket() {
     const panel = $("basket-panel");
@@ -170,68 +128,171 @@ function buildOrderText() {
     toggle.setAttribute("aria-expanded", "false");
   }
 
+  function addItem(model, image, alt, category = pageTitle()) {
+    model = Number(model);
+    if (!Number.isInteger(model) || model < 1 || model > MAX_MODEL) {
+      setStatus("Номер модели должен быть от 1 до 150.", "error");
+      openBasket();
+      return;
+    }
+    const key = `${pageKey()}:${model}`;
+    const existing = basket.find(x => x.key === key);
+    if (existing) existing.qty = Math.min(20, existing.qty + 1);
+    else basket.push({
+      key, model, qty: 1, category,
+      image: image || "",
+      alt: alt || `Модель ${model}`
+    });
+    save(); render();
+    setStatus(`Модель ${model} добавлена в корзину.`, "success");
+    const toggle = $("basket-toggle");
+    if (toggle) toggle.classList.add("basket-has-items");
+    const feedback = $("choose-feedback");
+    if (feedback) {
+      feedback.textContent = `✓ Модель ${model} добавлена в корзину`;
+      feedback.classList.add("is-visible");
+    }
+  }
+
+  function currentFaceProduct() {
+    const images = Array.from(document.querySelectorAll("#image-container .carousel-image"));
+    if (!images.length) return null;
+    const index = Math.max(0, Math.min(images.length - 1, (Number(window.currentSlide) || 1) - 1));
+    const img = images[index];
+    return { model: Number(img.dataset.model), image: img.src, alt: img.alt };
+  }
+
+  function setupFaceChooser() {
+    const carousel = $("carousel-container");
+    const imageContainer = $("image-container");
+    if (!carousel || !imageContainer) return;
+    const imgs = Array.from(imageContainer.querySelectorAll(".carousel-image"));
+    imgs.forEach((img, i) => {
+      const model = i + 1;
+      img.dataset.model = String(model);
+      const baseAlt = (img.getAttribute("alt") || "").replace(/\s*[—-]\s*модель\s*\d+\s*$/i, "").trim();
+      img.alt = `${baseAlt || pageTitle()} — модель ${model}`;
+      img.removeAttribute("onclick");
+    });
+
+    let area = carousel.querySelector(".choose-product-area");
+    if (!area) {
+      area = document.createElement("div");
+      area.className = "choose-product-area";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.id = "choose-current-button";
+      button.className = "choose-current-button";
+      button.textContent = "Выбрать эти очки";
+      const feedback = document.createElement("span");
+      feedback.id = "choose-feedback";
+      feedback.setAttribute("role", "status");
+      feedback.setAttribute("aria-live", "polite");
+      area.append(button, feedback);
+      carousel.append(area);
+    }
+    const chooseButton = $("choose-current-button");
+    if (chooseButton && !chooseButton.dataset.basketBound) {
+      chooseButton.dataset.basketBound = "1";
+      chooseButton.addEventListener("click", () => {
+        const product = currentFaceProduct();
+        if (product) addItem(product.model, product.image, product.alt);
+      });
+    }
+  }
+
+  function setupCatalogButtons() {
+    const buttons = Array.from(document.querySelectorAll("button.buttt"));
+    buttons.forEach((button, index) => {
+      const model = index + 1;
+      button.dataset.basketModel = String(model);
+      button.removeAttribute("onclick");
+      const card = button.closest(".photobar > div") ||
+                   button.closest(".gat")?.parentElement ||
+                   button.parentElement?.parentElement ||
+                   button.parentElement;
+      const img = card?.querySelector("img") || button.parentElement?.querySelector("img");
+      if (img) {
+        img.dataset.model = String(model);
+        const oldAlt = (img.getAttribute("alt") || "").trim();
+        if (!/модель\s+\d+/i.test(oldAlt)) img.alt = `${oldAlt ? oldAlt + " — " : ""}модель ${model}`;
+      }
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const productImage = card?.querySelector("img") || img;
+        const image = productImage?.src || "";
+        const alt = productImage?.getAttribute("alt") || `Модель ${model}`;
+        addItem(model, image, alt);
+        const oldText = button.textContent;
+        button.textContent = "✓ Добавлено";
+        button.classList.add("basket-added");
+        window.setTimeout(() => {
+          button.textContent = oldText;
+          button.classList.remove("basket-added");
+        }, 1400);
+      });
+    });
+  }
+
+  function orderText() {
+    const lines = basket.map(item => {
+      const unit = priceFor(item.model);
+      return `${item.category}: модель ${item.model} — ${item.qty} шт. × ${unit} руб. = ${unit * item.qty} руб.`;
+    });
+    return `Здравствуйте! Хочу оформить заказ в Jekky.\n\n${lines.join("\n")}\n\nИтого: ${totalPrice()} руб.\nИмя: ${$("customer-name")?.value.trim() || "Не указано"}\nКонтакт: ${$("customer-contact")?.value.trim() || "Не указан"}`;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     render();
+    setupFaceChooser();
+    setupCatalogButtons();
+
     $("basket-toggle")?.addEventListener("click", () => {
-      if ($("basket-panel").hidden) openBasket(); else closeBasket();
+      const panel = $("basket-panel");
+      if (panel?.hidden) openBasket(); else closeBasket();
     });
     $("basket-close")?.addEventListener("click", closeBasket);
-    $("choose-current-button")?.addEventListener("click", addCurrentModel);
 
     $("send-whatsapp")?.addEventListener("click", () => {
       if (!basket.length) { setStatus("Сначала добавьте очки в корзину.", "error"); return; }
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText())}`;
       window.open(url, "_blank", "noopener");
     });
 
     $("basket-order-form")?.addEventListener("submit", async event => {
       event.preventDefault();
       if (!basket.length) { setStatus("Корзина пуста.", "error"); return; }
-      const name = $("customer-name").value.trim();
-      const contact = $("customer-contact").value.trim();
-      if (!name || !contact) {
-        setStatus("Пожалуйста, укажите имя и телефон или email для связи.", "error");
-        return;
-      }
+      const name = $("customer-name")?.value.trim() || "";
+      const contact = $("customer-contact")?.value.trim() || "";
+      if (!name || !contact) { setStatus("Пожалуйста, укажите имя и телефон или email для связи.", "error"); return; }
       const button = $("send-email");
-      button.disabled = true;
-      button.textContent = "Отправляем...";
-      setStatus("Отправка заказа на электронную почту…", "");
+      if (button) { button.disabled = true; button.textContent = "Отправляем..."; }
+      setStatus("Отправка заказа на электронную почту…");
       try {
-        const response = await fetch("send-order.php", {
+        const response = await fetch(new URL("send-order.php", location.href), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, contact, items: basket })
+          body: JSON.stringify({ name, contact, items: basket.map(x => ({
+            model: x.model, qty: x.qty, category: x.category
+          })) })
         });
         const result = await response.json();
         if (!response.ok || !result.ok) throw new Error(result.message || "Не удалось отправить заказ.");
         setStatus("Заказ успешно отправлен на электронную почту. Спасибо!", "success");
-        basket = [];
-        save(); render();
+        basket = []; save(); render();
       } catch (error) {
         setStatus(error.message || "Ошибка отправки. Проверьте настройки PHP/SMTP.", "error");
       } finally {
-        button.disabled = false;
-        button.textContent = "Отправить на email";
+        if (button) { button.disabled = false; button.textContent = "Отправить на email"; }
       }
     });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeBasket();
-    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeBasket(); });
   });
 
-  // Keep accessible for any old inline handlers elsewhere on this page.
-  window.addToBasket = function(orderId, photoId) {
-    const match = String(orderId || "").match(/\d+/);
-    const model = match ? Number(match[0]) : currentModel();
-    if (model >= 1 && model <= 126) {
-      window.currentSlide = model;
-      addCurrentModel();
-    }
-  };
+  window.addToBasket = (model, image) => addItem(Number(model), image || "", `Модель ${model}`);
   window.sendBasketToWhatsApp = () => {
     if (!basket.length) { openBasket(); setStatus("Сначала добавьте очки в корзину.", "error"); return; }
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderText())}`, "_blank", "noopener");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText())}`, "_blank", "noopener");
   };
 })();

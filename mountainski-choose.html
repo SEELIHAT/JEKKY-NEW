@@ -15,12 +15,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>	
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="kage">
     <header class="header">
         <h1 class ="hfirst">Горнолыжные очки  для вас.</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -49,7 +50,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
 
       <aside class="asidewoman">
@@ -194,46 +218,27 @@
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order1')">
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1" data-model="1">
                        
                         
-                         <img class="carousel-image" id="photo91" src=".\image\gornol6001 (3).png" alt="Image 91"
-                         onclick="sendMessageToWhatsApp('+79146209617', 'order91')">
-                        <img class="carousel-image" id="photo92" src=".\image\gornol6001 (4).png" alt="Image 92"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order92')">
-                        <img class="carousel-image" id="photo93" src=".\image\gornol6001 (5).png" alt="Image 93"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order93')">
-                        <img class="carousel-image" id="photo94" src=".\image\gornol6001 (6).png" alt="Image 94"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order94')">
-                        <img class="carousel-image" id="photo95" src=".\image\gornol6001 (7).png" alt="Image 95"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order95')">
-                        <img class="carousel-image" id="photo96" src=".\image\gornol6001 (8).png" alt="Image 96"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order96')">
-                        <img class="carousel-image" id="photo97" src=".\image\gornol6001 (9).png" alt="Image 97"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order97')">
-                        <img class="carousel-image" id="photo98" src=".\image\gornol6001 (10).png" alt="Image 98"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order98')">    
-                        <img class="carousel-image" id="photo99" src=".\image\gornol6001 (11).png" alt="Image 99"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order99')">
-                        <img class="carousel-image" id="photo100" src=".\image\gornol6001 (12).png" alt="Image 100"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order100')">
-                        <img class="carousel-image" id="photo101" src=".\image\gornol6001 (13).png" alt="Image 101"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order101')">
-                        <img class="carousel-image" id="photo102" src=".\image\gornol6001 (14).png" alt="Image 102"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order102')">
-                        <img class="carousel-image" id="photo103" src=".\image\gornol6001 (15).png" alt="Image 103"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order103')">   
-                        <img class="carousel-image" id="photo104" src=".\image\gornol6001 (16).png" alt="Image 104"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order104')">
-                        <img class="carousel-image" id="photo105" src=".\image\gornol6001 (17).png" alt="Image 105"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order105')">   
-                        <img class="carousel-image" id="photo106" src=".\image\gornol6001 (18).png" alt="Image 106"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order106')">
-                        <img class="carousel-image" id="photo107" src=".\image\gornol6001 (19).png" alt="Image 107"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order107')">
-                        <img class="carousel-image" id="photo108" src=".\image\gornol6001 (20).png" alt="Image 108"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order108')">
+                         <img class="carousel-image" id="photo91" src=".\image\gornol6001 (3).png" alt="Image 91 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo92" src=".\image\gornol6001 (4).png" alt="Image 92 — модель 3" data-model="3">
+                        <img class="carousel-image" id="photo93" src=".\image\gornol6001 (5).png" alt="Image 93 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo94" src=".\image\gornol6001 (6).png" alt="Image 94 — модель 5" data-model="5">
+                        <img class="carousel-image" id="photo95" src=".\image\gornol6001 (7).png" alt="Image 95 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo96" src=".\image\gornol6001 (8).png" alt="Image 96 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo97" src=".\image\gornol6001 (9).png" alt="Image 97 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo98" src=".\image\gornol6001 (10).png" alt="Image 98 — модель 9" data-model="9">    
+                        <img class="carousel-image" id="photo99" src=".\image\gornol6001 (11).png" alt="Image 99 — модель 10" data-model="10">
+                        <img class="carousel-image" id="photo100" src=".\image\gornol6001 (12).png" alt="Image 100 — модель 11" data-model="11">
+                        <img class="carousel-image" id="photo101" src=".\image\gornol6001 (13).png" alt="Image 101 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo102" src=".\image\gornol6001 (14).png" alt="Image 102 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo103" src=".\image\gornol6001 (15).png" alt="Image 103 — модель 14" data-model="14">   
+                        <img class="carousel-image" id="photo104" src=".\image\gornol6001 (16).png" alt="Image 104 — модель 15" data-model="15">
+                        <img class="carousel-image" id="photo105" src=".\image\gornol6001 (17).png" alt="Image 105 — модель 16" data-model="16">   
+                        <img class="carousel-image" id="photo106" src=".\image\gornol6001 (18).png" alt="Image 106 — модель 17" data-model="17">
+                        <img class="carousel-image" id="photo107" src=".\image\gornol6001 (19).png" alt="Image 107 — модель 18" data-model="18">
+                        <img class="carousel-image" id="photo108" src=".\image\gornol6001 (20).png" alt="Image 108 — модель 19" data-model="19">
                         
                             <p id="order91" >Номер заказа : 91 Горнолыжные очки. Цена 3700 руб.Мы надеемся., что вы быстро ответите.</p>
                             <p id="order92" >Номер заказа : 92 Горнолыжные очки. Цена 3700 руб.Мы надеемся., что вы быстро ответите.</p>
@@ -357,6 +362,7 @@
                     <div class="slidesport"><img class="slideimg"  src=".\image\gornol6001 (6).png" alt="Slide 6"></div>
                     </div></div>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

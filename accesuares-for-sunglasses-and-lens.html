@@ -14,12 +14,13 @@
 <link rel ="shortcut icon" href=".\image\jekkytiga.svg" width="100"height="100" type="image/png">
 <script src="catalog.js" defer></script>
 <script src="jekky.js" defer></script>
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="acces">
   <header class="header">
     <h1 class ="hfirst h1">Аксессуары для оптики</h1>
-    <nav>
+    <nav class="jekky-nav">
         <div class="dropdown">
             <button class="button">Меню</button>
 <div class="dropdown-content" > 
@@ -48,7 +49,30 @@
 </div>
 <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 </div>
-    </nav>
+    <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
   </header>
   <aside class="asidewoman">
     <a  href="https://maps.app.goo.gl/HhNe84gCzap5n8RT8">
@@ -187,9 +211,9 @@
      
       <div class="photobar">
         <div>
-          <img id="photo501" src=".\image\futliar001.jpg">
+          <img id="photo501" src=".\image\futliar001.jpg" data-model="1" alt="Модель 1">
           <div class="gat">
-              <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order')">Заказать</button>
+              <button class="buttt" id="button1" data-model="1">Заказать</button>
                     <p class="order" id="order">Футляр для солнцезащитных очков<br>  
                   
                   <span>Цена: 150 руб.</span></p>
@@ -198,9 +222,9 @@
           </div>
           
             <div>
-              <img id="photo502" src=".\image\futlia002.jpg">
+              <img id="photo502" src=".\image\futlia002.jpg" data-model="2" alt="Модель 2">
               <div class="gat">
-                <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order')">Заказать</button>
+                <button class="buttt" id="button1" data-model="2">Заказать</button>
                     <p class="order" id="order">Футляр для солнцезащитных очков
                   
                   <span>Цена: 150 руб.</span>
@@ -211,9 +235,9 @@
             </div>
             
                 <div>
-                  <img id="photo503" src=".\image\futliar003.jpg">
+                  <img id="photo503" src=".\image\futliar003.jpg" data-model="3" alt="Модель 3">
                   <div class="gat">
-                    <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order')">Заказать</button>
+                    <button class="buttt" id="button1" data-model="3">Заказать</button>
                     -<p class="order" id="order">Футляр для солнцезащитных очков
                       
                       <span>Цена: 150 руб.</span></p>
@@ -222,9 +246,9 @@
                 </div>
                 
                     <div>
-                      <img id="photo504" src=".\image\futliar005.jpg">
+                      <img id="photo504" src=".\image\futliar005.jpg" data-model="4" alt="Модель 4">
                       <div class="gat">
-                        <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order')">Заказать</button>
+                        <button class="buttt" id="button1" data-model="4">Заказать</button>
                         <p class="order" id="order">Футляр для оптических очков
                          
                           <span>Цена: 450 руб.</span>
@@ -233,9 +257,9 @@
                     </div>
                     
                         <div>
-                          <img id="photo505" src=".\image\futliar007.jpg">
+                          <img id="photo505" src=".\image\futliar007.jpg" data-model="5" alt="Модель 5">
                           <div class="gat">
-                            <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order')">Заказать</button>
+                            <button class="buttt" id="button1" data-model="5">Заказать</button>
                             <p class="order" id="order">Футляр для оптических очков
                              
                               <span>Цена: 450 руб.</span>
@@ -244,9 +268,9 @@
                         </div>
                         
                             <div>
-                              <img id="photo506" src=".\image\futliar008.jpg">
+                              <img id="photo506" src=".\image\futliar008.jpg" data-model="6" alt="Модель 6">
                               <div class="gat">
-                                <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order506')">Заказать</button>
+                                <button class="buttt" id="button1" data-model="6">Заказать</button>
                                 <p class="order" id="order506">Футляр для оптических очков
                                   
                                   <span>Цена: 450 руб.</span>
@@ -254,9 +278,9 @@
                               </div>
                             </div>
                             <div>
-                                <img id="photo507" src=".\image\futliar009.jpg">
+                                <img id="photo507" src=".\image\futliar009.jpg" data-model="7" alt="Модель 7">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order507')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="7">Заказать</button>
                                   <p class="order" id="order507">Футляр для оптических очков
                                     
                                     <span>Цена: 450 руб.</span>
@@ -264,9 +288,9 @@
                                 </div>
                               </div>
                               <div>
-                                <img id="photo508" src=".\image\futliar10.jpg">
+                                <img id="photo508" src=".\image\futliar10.jpg" data-model="8" alt="Модель 8">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order508')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="8">Заказать</button>
                                   <p class="order" id="order508">Футляр для оптических очков
                                     
                                     <span>Цена: 450 руб.</span>
@@ -275,9 +299,9 @@
                               </div>
 
                               <div>
-                                <img id="photo509" src=".\image\futliar11.jpg">
+                                <img id="photo509" src=".\image\futliar11.jpg" data-model="9" alt="Модель 9">
                                 <div class="gat" id="water">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order509')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="9">Заказать</button>
                                   <p class="order" id="order509">Очищающая жидкость для контактных линз
                                     
                                     <span>Цена: 250 руб.</span>
@@ -285,9 +309,9 @@
                                 </div>
                               </div>
                               <div>
-                                <img id="photo510" src=".\image\futliar110.jpg">
+                                <img id="photo510" src=".\image\futliar110.jpg" data-model="10" alt="Модель 10">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order510')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="10">Заказать</button>
                                   <p class="order" id="order510">Очищающая жидкость для контактных линз
                                     
                                     <span>Цена: 250 руб.</span>
@@ -295,9 +319,9 @@
                                 </div>
                               </div>
                               <div>
-                                <img id="photo511" src=".\image\futliar120.jpg">
+                                <img id="photo511" src=".\image\futliar120.jpg" data-model="11" alt="Модель 11">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order511')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="11">Заказать</button>
                                   <p class="order" id="order511">Очищающая жидкость для контактных линз
                                     
                                     <span>Цена: 250 руб.</span>
@@ -305,9 +329,9 @@
                                 </div>
                               </div>
                               <div>
-                                <img id="photo512" src=".\image\futliar130.jpg">
+                                <img id="photo512" src=".\image\futliar130.jpg" data-model="12" alt="Модель 12">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order512')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="12">Заказать</button>
                                   <p class="order" id="order512">Очищающая жидкость для контактных линз
                                     
                                     <span>Цена: 250 руб.</span>
@@ -315,9 +339,9 @@
                                 </div>
                               </div>
                               <div>
-                                <img id="photo513" src=".\image\futliar140.jpg">
+                                <img id="photo513" src=".\image\futliar140.jpg" data-model="13" alt="Модель 13">
                                 <div class="gat">
-                                  <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order513')">Заказать</button>
+                                  <button class="buttt" id="button1" data-model="13">Заказать</button>
                                   <p class="order" id="order513">Очищающая жидкость для контактных линз
                                     
                                     <span>Цена: 250 руб.</span>
@@ -387,6 +411,7 @@
               
               </footer>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

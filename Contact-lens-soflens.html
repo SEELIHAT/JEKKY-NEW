@@ -16,12 +16,13 @@
 <script src="catalog.js" defer></script>
 <script src="jekky.js" defer></script>
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="soflens">
     <header class="header">
         <h1 class ="hfirst h1">.</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -50,7 +51,30 @@
 </div>
               <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 </div>
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
       <aside class="asidewoman">
         <a  href="https://maps.app.goo.gl/HhNe84gCzap5n8RT8">
@@ -172,9 +196,9 @@
      
         <div class="photobar">
           <div>
-            <img id="photo301" src=".\image\soflensevery.jpg">
+            <img id="photo301" src=".\image\soflensevery.jpg" data-model="1" alt="Модель 1">
             <div class="gat">
-              <button class="buttt" id="button1" onclick="sendMessageToWhatsApp('+79146209617', 'order1')">Заказать</button>
+              <button class="buttt" id="button1" data-model="1">Заказать</button>
                 <p class="order" id="order1">Замена через:1 день<br>
                   Влагосодержание:59%<br>
                   Коэфициент содержания кислорода:24<br>
@@ -187,9 +211,9 @@
             </div>
           </div>
           <div>
-            <img id="photo301" src=".\image\soflens59.png">
+            <img id="photo301" src=".\image\soflens59.png" data-model="2" alt="Модель 2">
             <div class="gat">
-              <button class="buttt" id="button2" onclick="sendMessageToWhatsApp('+79146209617', 'order2')">Заказать</button>
+              <button class="buttt" id="button2" data-model="2">Заказать</button>
                 <p class="order" id="order2"> Замена через:1месяц<br>
                   Влагосодержание:59%<br>
                   Коэфицент пропускания кислорода:15.7<br>
@@ -268,6 +292,7 @@
               
               </footer>
               
+  <script src="basket.js" defer></script>
 </body>
 
 </html>

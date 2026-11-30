@@ -16,12 +16,13 @@
 <script src="face.js" defer></script>
 <script src="jekky.js" defer></script>	
  
+    <link rel="stylesheet" href="basket.css">
 </head>
 
 <body class="vage">
     <header class="header">
         <h1 class ="hfirst">Двойная безопасность - это поляризационные солнцезащитные очки.</h1>
-        <nav>
+        <nav class="jekky-nav">
             <div class="dropdown">
                 <button class="button">Меню</button>
    <div class="dropdown-content" > 
@@ -50,7 +51,30 @@
 </div>
 <a href="#contacts"><button style="padding:9px;" class="button">Контакты</button></a>
 
-        </nav>
+        <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
+    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+  </button>
+  <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
+    <div class="basket-panel-head">
+      <h3>Ваша корзина</h3>
+      <button type="button" id="basket-close" class="basket-close" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div id="basket-items"><p class="basket-empty">Корзина пока пуста. Выберите понравившиеся очки.</p></div>
+    <div class="basket-total-line"><strong>Итого:</strong> <strong id="basket-total">0 руб.</strong></div>
+    <form id="basket-order-form">
+      <label for="customer-name">Ваше имя</label>
+      <input id="customer-name" name="name" type="text" maxlength="100" placeholder="Как к вам обращаться">
+      <label for="customer-contact">Телефон или email для связи</label>
+      <input id="customer-contact" name="contact" type="text" maxlength="160" placeholder="+7... или email">
+      <div class="basket-actions">
+        <button type="button" id="send-whatsapp" class="basket-action whatsapp-action">Отправить в WhatsApp</button>
+        <button type="submit" id="send-email" class="basket-action email-action">Отправить на email</button>
+      </div>
+      <p id="basket-status" class="basket-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</nav>
       </header>
 
      
@@ -190,60 +214,34 @@
                     <input class="pp" type="file" id="background-input" accept="image" onchange="uploadBackground()">
                     <div id="image-container" class="hit">
                         <!-- Add your images here -->
-                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1"
-                        >
-                        <img class="carousel-image" id="photo109" src=".\image\pl5001 (1).png" alt="Image 109"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order109')">
-                        <img class="carousel-image" id="photo110" src=".\image\pl5001 (2).png" alt="Image 110"
-                        onclick="sendMessageToWhatsApp('+79146209617', 'order110')">
-                         <img class="carousel-image" id="photo111" src=".\image\pl5001 (3).png" alt="Image 111"
-                         onclick="sendMessageToWhatsApp('+79146209617', 'order111')">
-                        <img class="carousel-image" id="photo112" src=".\image\pl5001 (4).png" alt="Image 112"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order112')">
-                        <img class="carousel-image" id="photo113" src=".\image\pl5001 (5).png" alt="Image 113"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order113')">
-                        <img class="carousel-image" id="photo114" src=".\image\pl5001 (6).png" alt="Image 114"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order114')">
-                        <img class="carousel-image" id="photo115" src=".\image\pl5001 (7).png" alt="Image 115"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order115')">
-                        <img class="carousel-image" id="photo116" src=".\image\pl5001 (8).png" alt="Image 116"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order116')">
-                        <img class="carousel-image" id="photo117" src=".\image\pl5001 (9).png" alt="Image 117"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order117')">
-                        <img class="carousel-image" id="photo118" src=".\image\pl5001 (10).png" alt="Image 118"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order118')">    
-                        <img class="carousel-image" id="photo119" src=".\image\pl5001 (11).png" alt="Image 119"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order119')">
-                        <img class="carousel-image" id="photo120" src=".\image\pl5001 (12).png" alt="Image 120"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order120')">
-                        <img class="carousel-image" id="photo121" src=".\image\pl5001 (13).png" alt="Image 121"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order121')">
-                        <img class="carousel-image" id="photo122" src=".\image\pl5001 (14).png" alt="Image 122"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order122')">
-                        <img class="carousel-image" id="photo123" src=".\image\pl5001 (15).png" alt="Image 123"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order123')">   
-                        <img class="carousel-image" id="photo124" src=".\image\pl5001 (16).png" alt="Image 124"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order124')">
-                        <img class="carousel-image" id="photo125" src=".\image\pl5001 (17).png" alt="Image 125"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order125')">   
-                        <img class="carousel-image" id="photo126" src=".\image\pl5001 (18).png" alt="Image 126"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order126')">
-                        <img class="carousel-image" id="photo127" src=".\image\pl5001 (19).png" alt="Image 127"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order127')">
-                        <img class="carousel-image" id="photo128" src=".\image\pl5001 (20).png" alt="Image 128"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order128')">
-                        <img class="carousel-image" id="photo129" src=".\image\pl5001 (21).png" alt="Image 129"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order129')">   
-                        <img class="carousel-image" id="photo130" src=".\image\pl5001 (22).png" alt="Image 130"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order130')">
-                        <img class="carousel-image" id="photo131" src=".\image\pl5001 (23).png" alt="Image 131"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order131')">   
-                        <img class="carousel-image" id="photo132" src=".\image\pl5001 (24).png" alt="Image 132"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order132')">
-                        <img class="carousel-image" id="photo133" src=".\image\pl5001 (25).png" alt="Image 133"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order133')">
-                        <img class="carousel-image" id="photo134" src=".\image\pl5001 (26).png" alt="Image 134"
-                            onclick="sendMessageToWhatsApp('+79146209617', 'order134')">
+                        <img class="carousel-image" id="photo1" src=".\image\Image1.png" alt="Image 1 — модель 1"
+                         data-model="1">
+                        <img class="carousel-image" id="photo109" src=".\image\pl5001 (1).png" alt="Image 109 — модель 2" data-model="2">
+                        <img class="carousel-image" id="photo110" src=".\image\pl5001 (2).png" alt="Image 110 — модель 3" data-model="3">
+                         <img class="carousel-image" id="photo111" src=".\image\pl5001 (3).png" alt="Image 111 — модель 4" data-model="4">
+                        <img class="carousel-image" id="photo112" src=".\image\pl5001 (4).png" alt="Image 112 — модель 5" data-model="5">
+                        <img class="carousel-image" id="photo113" src=".\image\pl5001 (5).png" alt="Image 113 — модель 6" data-model="6">
+                        <img class="carousel-image" id="photo114" src=".\image\pl5001 (6).png" alt="Image 114 — модель 7" data-model="7">
+                        <img class="carousel-image" id="photo115" src=".\image\pl5001 (7).png" alt="Image 115 — модель 8" data-model="8">
+                        <img class="carousel-image" id="photo116" src=".\image\pl5001 (8).png" alt="Image 116 — модель 9" data-model="9">
+                        <img class="carousel-image" id="photo117" src=".\image\pl5001 (9).png" alt="Image 117 — модель 10" data-model="10">
+                        <img class="carousel-image" id="photo118" src=".\image\pl5001 (10).png" alt="Image 118 — модель 11" data-model="11">    
+                        <img class="carousel-image" id="photo119" src=".\image\pl5001 (11).png" alt="Image 119 — модель 12" data-model="12">
+                        <img class="carousel-image" id="photo120" src=".\image\pl5001 (12).png" alt="Image 120 — модель 13" data-model="13">
+                        <img class="carousel-image" id="photo121" src=".\image\pl5001 (13).png" alt="Image 121 — модель 14" data-model="14">
+                        <img class="carousel-image" id="photo122" src=".\image\pl5001 (14).png" alt="Image 122 — модель 15" data-model="15">
+                        <img class="carousel-image" id="photo123" src=".\image\pl5001 (15).png" alt="Image 123 — модель 16" data-model="16">   
+                        <img class="carousel-image" id="photo124" src=".\image\pl5001 (16).png" alt="Image 124 — модель 17" data-model="17">
+                        <img class="carousel-image" id="photo125" src=".\image\pl5001 (17).png" alt="Image 125 — модель 18" data-model="18">   
+                        <img class="carousel-image" id="photo126" src=".\image\pl5001 (18).png" alt="Image 126 — модель 19" data-model="19">
+                        <img class="carousel-image" id="photo127" src=".\image\pl5001 (19).png" alt="Image 127 — модель 20" data-model="20">
+                        <img class="carousel-image" id="photo128" src=".\image\pl5001 (20).png" alt="Image 128 — модель 21" data-model="21">
+                        <img class="carousel-image" id="photo129" src=".\image\pl5001 (21).png" alt="Image 129 — модель 22" data-model="22">   
+                        <img class="carousel-image" id="photo130" src=".\image\pl5001 (22).png" alt="Image 130 — модель 23" data-model="23">
+                        <img class="carousel-image" id="photo131" src=".\image\pl5001 (23).png" alt="Image 131 — модель 24" data-model="24">   
+                        <img class="carousel-image" id="photo132" src=".\image\pl5001 (24).png" alt="Image 132 — модель 25" data-model="25">
+                        <img class="carousel-image" id="photo133" src=".\image\pl5001 (25).png" alt="Image 133 — модель 26" data-model="26">
+                        <img class="carousel-image" id="photo134" src=".\image\pl5001 (26).png" alt="Image 134 — модель 27" data-model="27">
                             
                             <p id="order110" >Номер заказа : 110 Поляризованные солнцезащитные очки. Цена 2700 руб..Мы надеемся., что вы быстро ответите.</p>
                             <p id="order111" >Номер заказа : 111 Поляризованные солнцезащитные очки. Цена 2700 руб..Мы надеемся., что вы быстро ответите.</p>
@@ -374,6 +372,7 @@
                     <div class="slidesport"><img class="slideimg"  src=".\image\pl5001 (7).png" alt="Slide 6"></div>
                     </div></div>
              
+  <script src="basket.js" defer></script>
 </body>
 
 </html>
