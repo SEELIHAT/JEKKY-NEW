@@ -1,7 +1,7 @@
  
 function sendMessageToWhatsApp(phoneNumber, textElementId) {
     // Initial message
-    var message = "Здравствуйте, я хочу сделать заказ.";
+    var message = "Здравствуйте, я хочу Выбрать.";
 
     // Get the text content from the specified element by ID
     var additionalMessage = document.getElementById(textElementId).textContent;

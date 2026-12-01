@@ -1,7 +1,7 @@
 
 /* Jekky basket and selection controls */
 .jekky-nav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2000;width:100%}
-.basket-toggle{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px}
+.basket-toggle{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px;}
 .basket-toggle:hover,.basket-toggle:focus{background:#102637;outline:2px solid #b38b52;outline-offset:2px}
 .basket-count{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 5px;border-radius:50%;background:#b38b52;color:#102637;font-weight:800}
 .basket-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(440px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;padding:16px;background:#f7f4ee;color:#17334a;border:2px solid #b38b52;border-radius:12px;box-shadow:0 12px 35px #0005;z-index:5000;text-align:left}

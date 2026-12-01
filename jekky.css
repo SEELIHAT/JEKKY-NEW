@@ -31,14 +31,7 @@
      box-shadow:inset 1px 1px 1px black,
      inset -1px -1px -1px black; }
 
-  .button{ text-decoration: none;
-    border: 3px solid yellow;
-   padding:5px; 
-    font-weight: bold;
-   color:yellow;
-     font-size:13px; font-style:italic;background-color:red;padding:5px;
-    box-shadow:inset 1px 1px 1px black,
-    inset -1px -1px -1px black; height:37px;}
+  .button{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px }
 
    .buttontwo{border:3px solid yellow; color:rgb(105, 17, 17); color:yellow;
     padding:5px; font-size:12px; font-style:italic;background-color:red;}
@@ -317,7 +310,7 @@ border-width: 5px;
 .dno:hover {
   text-decoration: underline;
 }
-.dropdown-content a{padding:10px; color:red; border:3px solid gray; background-color:yellow; }
+.dropdown-content a{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px }
 
 .dropdown {z-index:100;
         position: relative;
