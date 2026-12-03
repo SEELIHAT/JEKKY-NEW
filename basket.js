@@ -146,11 +146,14 @@
     save(); render();
     setStatus(`Модель ${model} добавлена в корзину.`, "success");
     const toggle = $("basket-toggle");
+    const pepe = document.getElementById('meme');
     if (toggle) toggle.classList.add("basket-has-items");
     const feedback = $("choose-feedback");
+
     if (feedback) {
       feedback.textContent = `✓ Модель ${model} добавлена в корзину`;
       feedback.classList.add("is-visible");
+      pepe.style.display = "block";
     }
   }
 

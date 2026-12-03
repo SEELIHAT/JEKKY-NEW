@@ -464,7 +464,7 @@ border:3px solid yellow;
   height: auto;
 }
 
-#prevBtn, #nextBtn {
+#prevBtn, #nextBtn { 
    position: absolute;
   top: 90%;
   transform: translateY(-50%);
@@ -474,16 +474,17 @@ font-size:15px;
 }
 
 #prevBtn {
-  left: 5px;
+  left: -20px;
 }
 
 #nextBtn {
-  right: 5px;
+  right:-18px;
 }
 .but7{margin:-30px;text-align:center;font-size:18px;color:black;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;border:5px solid rgb(95, 84, 20);background-color:white;}
 .but2{margin-top:-50px;text-align:center;font-size:16px;color:black;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;border:5px solid red;}
 .nextbut{width:300px; display:flex;gap:50px;position:relative;margin-top:30px;margin-bottom: 40px;margin-left:50px;}
 .facechoose{display:grid; overflow: hidden;flex-wrap:wrap;margin:auto;}
+@media(max-width:949px){.facechoose {display:none;}}
 #products{display:grid;gap:20px; margin:auto;}
 .one{animation-name:font;animation-duration:2s;margin-top:20px;}
 .two{animation-name:font;animation-duration:2s;animation-delay: 2s;margin-top:40px;}
@@ -862,3 +863,8 @@ background-size: cover;
         .net{display:none;}
         .mir{border:2px solid black;}
         .rim{border:2px solid black;}
+        .peme{width:35px; height:35px; background:white; border:3px solid yellow; margin-top:-20px;}
+        #meme{display:none; gap:10px;margin:auto;position: absolute;
+  top: 70%; left:46%;
+  transform: translateY(-46%);
+  cursor: pointer;}
