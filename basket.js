@@ -299,3 +299,16 @@
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText())}`, "_blank", "noopener");
   };
 })();
+document.addEventListener("DOMContentLoaded", function () {
+
+    const korzina = document.getElementById("korzina");
+
+    document.querySelectorAll(".buttt").forEach(button => {
+
+        button.addEventListener("click", function () {
+            korzina.classList.add("visible");
+        });
+
+    });
+
+});

@@ -876,8 +876,8 @@ background-size: cover;
     background-color: white;
     border: 3px solid red;
     animation-name: korz;
-    animation-duration: 3s;
-    animation-iteration-count: infinite;
+    animation-duration: 5s;
+    
 }
 
 @keyframes korz {
@@ -886,4 +886,11 @@ background-size: cover;
     50%  { transform: rotate(12deg); }
     75%  { transform: rotate(-10deg); }
     100% { transform: rotate(5deg); }
+}
+#korzina {
+    display: none;
+}
+
+#korzina.visible {
+    display: block;
 }
