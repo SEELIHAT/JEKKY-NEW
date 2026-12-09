@@ -54,3 +54,46 @@
 .jekky-nav{position:relative;z-index:2000}
 .basket-added{background:#176b3a!important;color:#fff!important}
 button.buttt{cursor:pointer}
+
+
+/* Keep the basket hidden until opened */
+#basket-panel[hidden] {
+    display: none !important;
+}
+
+/* Show the basket in the center of the screen */
+#basket-panel:not([hidden]) {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92%, 520px);
+    max-height: 85vh;
+    overflow-y: auto;
+    z-index: 10001;
+
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Dark background behind the basket */
+#basket-panel:not([hidden])::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #basket-panel:not([hidden]) {
+        width: 92%;
+        max-height: 85vh;
+        padding: 15px;
+    }
+}
+

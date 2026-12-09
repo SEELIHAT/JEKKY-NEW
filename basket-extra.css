@@ -1,0 +1,10 @@
+/* Basket icon: hidden until a product is added */
+#meme { display: none; }
+#meme.visible { display: inline-block; }
+
+/* View Basket buttons: hidden until a product is added */
+.open-basket { display: none;}
+.open-basket.visible { display: inline-block; margin-left:10px; border:3px solid #b38b52; border-radius:5px;; border-radius:5px; }
+
+/* Face chooser uses the hidden attribute before selection */
+.face-open-basket[hidden] { display: none !important; }
