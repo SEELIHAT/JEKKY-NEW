@@ -32,8 +32,11 @@
      box-shadow:inset 1px 1px 1px black,
      inset -1px -1px -1px black; }
 
-  .button{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px }
-
+  .button{display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:42px ;
+   }
+.mane{ text-shadow:
+ 0 -16px 0 rgba(255, 255, 255, 1),
+ 0 -8px 0 rgba(255, 255, 255, 1);}
    .buttontwo{border:3px solid yellow; color:rgb(105, 17, 17); color:yellow;
     padding:5px; font-size:12px; font-style:italic;background-color:red;}
     .buttt{border:3px solid #b38b52; border-radius:5px;}
@@ -338,7 +341,7 @@ border-width: 5px;
 .header{display:flex;flex-direction:column;gap:20px;}
 .hfirst{text-align:center; margin:auto; transform:skewY(5deg);margin-top:50px; 
   text-shadow:2px 3px 5px white,
-  -2px -3px 5px white; ;}    
+  -2px -3px 5px white; }    
  h1{text-align:center;COLOR:black;
          text-shadow:2px 2px 4px white;  margin-top:50px; left:25%;z-index:1000;}
          .h1{z-index:-1;}
@@ -901,3 +904,5 @@ background-size: cover;
 #korzina.visible {
     display: block;
 }
+#carousel-container.hover-enabled{animation-name: faceturn; animation-duration: 4s;}
+@keyframes faceturn{25%{transform:perspective(350px) rotateY(35deg);} 50%{transform:perspective(350px) rotateY(-35deg);}75%{transform:perspective(350px) rotateY(35deg);}95%{transform:perspective(350px) rotateY(-35deg);}100%{transform:perspective(350px) rotateY(0deg)}}

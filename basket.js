@@ -340,3 +340,8 @@
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText())}`, "_blank", "noopener");
   };
 })();
+let choosa = document.querySelector('.choose-current-button');
+let hosa = document.getElementById('carousel-container');
+choosa.addEventListener('click', () =>{
+  hosa.classList.add('hover-enabled');
+});

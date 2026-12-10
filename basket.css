@@ -41,7 +41,7 @@
 #basket-toggle.basket-has-items .basket-count{background:#f3d47b}
 @media(max-width:600px){
  .jekky-nav{gap:7px}
- .jekky-nav .button{font-size:14px;padding:8px 10px}
+ .jekky-nav .button{font-size:14px;padding:8px 10px;color:#ffffff;}
  .basket-toggle{font-size:14px;padding:8px 10px}
  .basket-panel{right:0;top:calc(100% + 6px);padding:12px}
  .basket-item{grid-template-columns:54px minmax(0,1fr) auto;gap:7px}
