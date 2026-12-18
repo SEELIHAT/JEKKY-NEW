@@ -54,7 +54,7 @@
 
   window.changeDisplay = function() {
     const text = document.getElementById("myDiv");
-    const button = document.getElementById("button");
+    const button = document.getElementById("button-maton");
     if (text) text.style.display = "grid";
     if (button) button.style.display = "none";
   };
@@ -62,4 +62,29 @@
   document.addEventListener("DOMContentLoaded", () => {
     window.showSlide(1);
   });
+})();
+
+
+(() => {
+    document.querySelectorAll('.jn-example-gallery').forEach(gallery => {
+        const track = gallery.querySelector('.jn-example-gallery-track');
+        const next = gallery.querySelector('.jn-example-gallery-next');
+        const prev = gallery.querySelector('.jn-example-gallery-prev');
+
+        const moveGallery = direction => {
+            const card = track.querySelector('.jn-example-gallery-card');
+            if (!card) return;
+
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
+            const distance = card.getBoundingClientRect().width + gap;
+
+            track.scrollBy({
+                left: direction * distance,
+                behavior: 'smooth'
+            });
+        };
+
+        next.addEventListener('click', () => moveGallery(1));
+        prev.addEventListener('click', () => moveGallery(-1));
+    });
 })();
