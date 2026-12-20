@@ -544,7 +544,7 @@ font-size:15px;
            #resizeBackground{text-align:center;padding:10px; border:2px solid black;margin:15px;}
            .selected::after{content:"ordered";color:red;font-size:25px;z-index:1000;position:absolute; top:30px;}
            .textMore{display: none;} 
- #myDiv{background:none;color:var(--jk-gold);font-style:italic; font-weight: bold; font-size:20px;}
+ #myDiv{background:none;color:var(--jk-gold);font-style:italic; font-weight: bold; font-size:20px;text-align:center;}
  #chose{text-align:center; color:white;}       
   .spanTextMore{color:var(--jk-gold); font-style:italic;font-size:18px;font-family: Georgia, serif; text-shadow:1px 1px 1px black;}
   .facec{display:grid; margin:auto; justify-content: center;margin-top:20px;}

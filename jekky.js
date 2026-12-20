@@ -69,7 +69,7 @@
     
   } else {
     text.style.display = "none";
-    button.textContent = "Open text";
+    button.textContent = "Открыть текст";
   }
 };
 
