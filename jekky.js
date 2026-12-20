@@ -52,12 +52,26 @@
     layer.style.transform = `translate(${backgroundX}px, ${backgroundY}px) scale(${backgroundScale})`;
   };
 
-  window.changeDisplay = function() {
-    const text = document.getElementById("myDiv");
-    const button = document.getElementById("button-maton");
-    if (text) text.style.display = "grid";
+ window.changeDisplay = function() {
+  const text = document.getElementById("myDiv");
+  const button = document.getElementById("button-maton");
+  let photoT = document.getElementById('photoText');
+  if (!text || !button) return;
+
+  const isHidden = window.getComputedStyle(text).display === "none";
+
+  if (isHidden) {
+    text.style.display = "grid";
+    button.textContent = "Закрыть текст";
+    button.style.marginLeft = "10px";
+    photoT.style.display = "none";
+    photoT.style.textAlign = "center";
     
-  };
+  } else {
+    text.style.display = "none";
+    button.textContent = "Open text";
+  }
+};
 
   document.addEventListener("DOMContentLoaded", () => {
     window.showSlide(1);
