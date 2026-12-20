@@ -56,7 +56,7 @@
     const text = document.getElementById("myDiv");
     const button = document.getElementById("button-maton");
     if (text) text.style.display = "grid";
-    if (button) button.style.display = "none";
+    
   };
 
   document.addEventListener("DOMContentLoaded", () => {
