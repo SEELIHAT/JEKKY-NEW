@@ -42,7 +42,7 @@ img { max-width: 100%; }
 .pm-nav a:hover { color: var(--pm-gold); }
 .pm-menu-button { display: none; width: 42px; height: 42px; padding: 9px; border: 0; background: transparent; cursor: pointer; }
 .pm-menu-button span { display: block; height: 3px; margin: 5px 0; border-radius: 5px; background: var(--pm-gold); }
-.pm-hero {
+.pm-hero {max-height:450px;
   min-height: 360px;
   position: relative;
   display: flex;
@@ -155,6 +155,8 @@ img { max-width: 100%; }
   display: grid;
   place-items: center;
   padding: 12px;
+ 
+  margin-top:20px;
 }
 .pm-carousel-slide img {
   display: block;
@@ -201,7 +203,7 @@ img { max-width: 100%; }
 .footer-right { right: 0; }
 
 @media (min-width: 900px) {
-  .pm-hero { min-height: 145px; }
+  .pm-hero { min-height: 245px; }
 }
 @media (max-width: 900px) {
   .pm-header { gap: 14px; }
@@ -219,7 +221,7 @@ img { max-width: 100%; }
   .pm-nav.is-open { display: flex; }
   .pm-nav a { padding: 12px; border-bottom: 1px solid #ffffff20; font-size: 14px; }
   .pm-nav a:last-child { border: 0; }
-  .pm-hero { min-height: 125px; align-items: flex-start; }
+  .pm-hero { min-height: 215px; align-items: flex-start;max-height:216px; }
   .hero-copy { width: 70%; padding: 32px 0 58px 18px; }
   .hero-copy .eyebrow { margin: 0 0 7px; font-size: 9px; letter-spacing: 1px; }
   .hero-copy h1 { font-size: clamp(27px, 7vw, 38px); letter-spacing: -.8px; }
