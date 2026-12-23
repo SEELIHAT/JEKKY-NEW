@@ -201,7 +201,7 @@ img { max-width: 100%; }
 .footer-right { right: 0; }
 
 @media (min-width: 900px) {
-  .pm-hero { min-height: 440px; }
+  .pm-hero { min-height: 145px; }
 }
 @media (max-width: 900px) {
   .pm-header { gap: 14px; }
@@ -219,7 +219,7 @@ img { max-width: 100%; }
   .pm-nav.is-open { display: flex; }
   .pm-nav a { padding: 12px; border-bottom: 1px solid #ffffff20; font-size: 14px; }
   .pm-nav a:last-child { border: 0; }
-  .pm-hero { min-height: 285px; align-items: flex-start; }
+  .pm-hero { min-height: 125px; align-items: flex-start; }
   .hero-copy { width: 70%; padding: 32px 0 58px 18px; }
   .hero-copy .eyebrow { margin: 0 0 7px; font-size: 9px; letter-spacing: 1px; }
   .hero-copy h1 { font-size: clamp(27px, 7vw, 38px); letter-spacing: -.8px; }
@@ -275,4 +275,137 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   .pm-carousel-track { animation: none; }
   .pm-glasses-carousel { opacity: 1; animation: none; }
+}
+
+
+
+/* =========================================================
+   PAPA MATE — compact feature cards on phones (index.css)
+   Two choices visible side by side on screens up to 700px.
+   ========================================================= */
+@media (max-width: 700px) {
+  .pm-feature-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: calc(100% - 16px);
+    max-width: 620px;
+    margin: 12px auto;
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .pm-feature-stack .pm-feature-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .pm-feature-stack .feature-photo,
+  .pm-feature-stack .pm-feature-visual {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .pm-feature-stack .feature-photo > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .pm-feature-stack .pm-glasses-carousel {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pm-feature-stack .pm-carousel-track,
+  .pm-feature-stack .pm-carousel-slide {
+    height: 100%;
+  }
+
+  .pm-feature-stack .pm-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Save vertical space on phones. */
+  .pm-feature-stack .mini-gallery {
+    display: none;
+  }
+
+  .pm-feature-stack .feature-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+    padding: 9px 6px 10px;
+    text-align: center;
+  }
+
+  .pm-feature-stack .feature-copy h2 {
+    margin: 0;
+    font-size: clamp(13px, 3.7vw, 17px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .pm-feature-stack .feature-copy p {
+    margin: 0;
+    font-size: clamp(11px, 3vw, 13px);
+    line-height: 1.25;
+  }
+
+  .pm-feature-stack .pm-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 34px;
+    box-sizing: border-box;
+    padding: 7px 5px;
+    font-size: clamp(11px, 3vw, 13px);
+    line-height: 1.1;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Extra compact sizing for very narrow phones. */
+@media (max-width: 360px) {
+  .pm-feature-stack {
+    gap: 7px;
+    width: calc(100% - 12px);
+  }
+
+  .pm-feature-stack .feature-copy {
+    padding: 7px 4px 8px;
+    gap: 5px;
+  }
+
+  .pm-feature-stack .feature-copy h2 {
+    font-size: 13px;
+  }
+
+  .pm-feature-stack .pm-button {
+    font-size: 10px;
+    min-height: 32px;
+  }
 }
