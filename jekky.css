@@ -214,7 +214,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  body.sport{background-image:url('image/aab.png');
   background-size: cover; /* Ensures the image covers the entire background */
