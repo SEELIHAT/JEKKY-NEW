@@ -111,7 +111,7 @@ filter: contrast(120%);}
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;}
- body.soflens{background-image: url('./image/soflens every day.webp');
+ body.soflens{background-image: url('./image/soflens every day.png');
   background-size: cover; /* Ensures the image covers the entire background */
   background-position: center; /* Centers the image */
   background-repeat: no-repeat; /* Prevents the image from repeating */
@@ -119,6 +119,7 @@ filter: contrast(120%);}
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;}
+ @media(max-width:700px){body.soflens{background-size: 550px 1100px;}}
  body.child{background-image: url('image/childrensbeach.webp');
   background-size: cover; /* Ensures the image covers the entire background */
   background-position: center; /* Centers the image */
