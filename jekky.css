@@ -245,7 +245,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  body.dioptriaduo{background-image:url('image/womans-optic.png');
   background-size: cover; /* Ensures the image covers the entire background */
@@ -255,7 +255,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  body.dioptriaman{background-image:url('image/man-optic.png');
   background-size: cover; /* Ensures the image covers the entire background */
@@ -265,7 +265,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  body.dioptriamanduo{background-image:url('image/1721115278835.jpeg');
   background-size: cover; /* Ensures the image covers the entire background */
@@ -275,7 +275,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  body.children{background-image:url('image/childrens.png');
   background-size: cover; /* Ensures the image covers the entire background */
@@ -285,7 +285,7 @@ body.cage{background-image: url('image/darkwoman.webp');
   background-position:center 1px; /* Centers the image */
  background-repeat: no-repeat;
  background-attachment: fixed;
- filter: brightness(113%) hue-rotate(2deg) saturate(77%) contrast(142%);
+ 
  }
  .sertificat{
   -moz-box-shadow: 5px 5px 3px black;
@@ -1454,3 +1454,25 @@ background-size: cover;
     }
 }
 .Catalog{text-align:center;margin-top:20px;  font-size:18px; color:white; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;}
+.number-table {
+    border-collapse: collapse;
+    font-family: sans-serif;
+    user-select: none;
+  }
+  .number-table td {
+    border: 1px solid #ccc;
+    padding: 12px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .number-table td:hover {
+    background-color: #f0f0f0;
+  }
+  /* Highlight color for the selected cell */
+  .number-table td.selected {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border-color: #0056b3;
+  }

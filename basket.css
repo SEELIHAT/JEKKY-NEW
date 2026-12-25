@@ -14,7 +14,7 @@
 .basket-item img{width:66px;height:58px;object-fit:contain;background:#fff;border:1px solid #e0d6c8;border-radius:6px}
 .basket-item-info{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:13px}
 .basket-item-info strong{font-size:14px}
-.basket-item-info span{color:#43515b}
+.basket-item-info span{color:#43515b; color:white;}
 .basket-remove{border:1px solid #a33;background:#fff;color:#a33;border-radius:6px;padding:6px 8px;font-size:12px;cursor:pointer}
 .basket-total-line{display:flex;justify-content:space-between;padding:13px 0;font-size:18px}
 #basket-order-form{display:grid;gap:7px}
