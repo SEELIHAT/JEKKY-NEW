@@ -37,7 +37,7 @@
    }
 .mane{ text-shadow:
  0 -16px 0 rgba(255, 255, 255, 1),
- 0 -8px 0 rgba(255, 255, 255, 1);}
+ 0 -8px 0 rgba(255, 255, 255, 1);margin-right:10px;padding:10px;}
    .buttontwo{border:3px solid yellow; color:rgb(105, 17, 17); color:yellow;
     padding:5px; font-size:12px; font-style:italic;background-color:red;}
     .buttt{border:3px solid #b38b52; border-radius:5px;}
@@ -317,28 +317,7 @@ border-width: 5px;
 .dno:hover {
   text-decoration: underline;
 }
-.dropdown-content a{padding:3px;display:inline-flex;align-items:center;gap:7px;border:2px solid #b38b52;border-radius:8px;background:#17334a;color:#fff;padding:10px 14px;font-weight:700;font-size:16px;cursor:pointer;min-height:32px }
 
-.dropdown {z-index:100;
-        position: relative;
-        display: inline-block;
-        justify-content: space-between;
-        
-       
-      }
-  
-.dropdown-content {gap:10px;
-        display: none;
-        position: absolute;
-        background-color:white;
-        min-width: 100px;
-        box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-        z-index: 1;
-      }
- 
-.dropdown:hover .dropdown-content {
-        display: grid;
-      }
    .new_hop{display:flex;width:100%;align-items: center; justify-content: space-around; } 
     
 
@@ -1454,6 +1433,8 @@ background-size: cover;
     }
 }
 .Catalog{text-align:center;margin-top:20px;  font-size:18px; color:white; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;}
+
+
 .number-table {
     border-collapse: collapse;
     font-family: sans-serif;
@@ -1476,3 +1457,147 @@ background-size: cover;
     font-weight: bold;
     border-color: #0056b3;
   }
+
+
+  
+/* MAIN MENU */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  z-index: 1000;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+
+  /* Open menu to the LEFT */
+  right: 0;
+  left: auto;
+
+  top: 100%;
+  min-width: 240px;
+  max-width: 85vw;
+
+  padding: 8px;
+  gap: 7px;
+
+  background: white;
+  box-shadow: 0 8px 16px rgba(0,0,0,.25);
+  border-radius: 8px;
+  z-index: 1001;
+}
+
+.dropdown.open .dropdown-content {
+  display: grid;
+}
+
+/* MENU LINKS */
+
+.dropdown-content a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  width: 100%;
+
+  border: 2px solid #b38b52;
+  border-radius: 8px;
+
+  background: #17334a;
+  color: white;
+
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 15px;
+
+  text-decoration: none;
+  min-height: 36px;
+}
+
+/* SUBMENU */
+
+.submenu {
+  position: relative;
+  width: 100%;
+}
+
+.submenu-title {
+  text-decoration: none;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  color:white;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* SUBMENU OPENS TO THE LEFT */
+
+.submenu-content {
+  display: none;
+  position: absolute;
+
+  right: 100%;
+  left: auto;
+  top: 0;
+
+  min-width: 190px;
+  padding: 8px;
+  gap: 7px;
+
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0,0,0,.2);
+  z-index: 1002;
+}
+
+.submenu.open .submenu-content {
+  display: grid;
+}
+
+/* MOBILE */
+
+@media (max-width: 450px) {
+
+  .dropdown-content {
+    min-width: 0;
+    width: 230px;
+    max-width: 85vw;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .dropdown-content a {
+    font-size: 12px;
+    padding: 7px 8px;
+    min-height: 30px;
+  }
+
+  /* On phones submenu opens UNDER the parent */
+
+  .submenu-content {
+    position: relative;
+    right: auto;
+    left: auto;
+    top: auto;
+
+    width: auto;
+    min-width: 0;
+    padding: 5px;
+    margin-left: 10px;
+
+    box-shadow: none;
+  }
+
+  .arrow {
+    font-size: 26px;
+    font-weight: 900;
+  }
+}

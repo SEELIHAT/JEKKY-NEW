@@ -10,44 +10,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>Виртуальная Примерка Поляризованных Женских Очков - Найдите Свой Стиль</title>
-
- 
  <link rel="stylesheet" href="jekky.css">
 <link rel ="shortcut icon" href=".\image\jekkytiga.svg" width="100"height="100" type="image/png">
-
-
- 
-  <link rel="stylesheet" href="basket.css">
+<link rel="stylesheet" href="basket.css">
+<link rel="stylesheet" href="basket-extra.css">  
 </head>
 
 <body>
     <header class="header">
-        <h1 class ="hfirst">Женские поляризационные солнцезащитные очки</h1>
+        
         <nav class="jekky-nav">
-  <div class="dropdown">
-    <button class="button" type="button">Меню</button>
-    <div class="dropdown-content">
-      <a href="index.html">Главная страница</a>
-      <a href="Jekky-shop.html">Наш магазин</a>
-      <a href="Choose-on-the-face.html">Программа выбора очков на лице</a>
-      <a href="catalog-sunglasses-jekky.html">Программа выбора очков в каталоге</a>
-      <a href="color-lens-hera.html">Контактные линзы цветные «Hera»</a>
-      <a href="Contact-lens-soflens.html">Контактные линзы «Soflens»</a>
-      <a href="accesuares-for-sunglasses-and-lens.html">Аксессуары</a>
-      <a href="accesuares-for-sunglasses-and-lens.html#water">Вода для линз</a>
+  
+<div class="dropdown">
+
+  <button class="button mane" type="button"
+          aria-label="Open menu"
+          aria-expanded="false">
+    <span>_</span>
+  </button>
+
+  <div class="dropdown-content">
+
+    <a href="index.html">Главная страница</a>
+
+    <a href="#contacts">Contacts</a>
+
+    <div class="submenu">
+
+      <a href="Choose-on-the-face.html" class="submenu-title">
+        Программа выбора очков на лице<span class="arrow">‹</span>
+        
+      </a>
+
+     <div class="submenu-content">
+  <a href="dioptria-woman-choose.html">Женские очки с диоптриями</a>
+  <a href="dioptria-men-choose.html">Мужские очки с диоптриями</a>
+  <a href="womans-polarized-choose.html">Женские поляризационные очки</a>
+  <a href="mens-polarized-choose.html">Мужские поляризационные очки</a>
+  <a href="womans-classic-choose.html">Женские классические очки</a>
+  <a href="steclo-mens-choose.html">Мужские классические очки</a>
+  <a href="sport-glasses-choose.html">Спортивные очки</a>
+  <a href="childrens-choose.html">Детские очки</a>
+  <a href="Contact-lens-soflens.html">Линзы Soflens</a>
+  <a href="color-lens-hera.html">Цветные линзы Hera</a>
+  <a href="accesuares-for-sunglasses-and-lens.html">Аксессуары</a>
+</div>
+
     </div>
-  </div>
-  <div class="dropdown">
-    <button style="width:120px;" class="button" type="button">Выбрать</button>
-    <div class="dropdown-content">
-      <a href="Choose-on-the-face.html">Программа выбора очков на лице</a>
-      <a href="catalog-sunglasses-jekky.html">Программа выбора очков в каталоге</a>
-      <a href="color-lens-hera.html">Контактные линзы цветные «Hera»</a>
-      <a href="Contact-lens-soflens.html">Контактные линзы «Soflens»</a>
+
+     <div class="submenu">
+
+      <a href="Choose-on-the-face.html" class="submenu-title">
+        Программа выбора очков на лице<span class="arrow">‹</span>
+        
+      </a>
+
+     <div class="submenu-content">
+  <a href="dioptria-woman-catalog.html">Женские очки с диоптриями</a>
+  <a href="dioptria-men-catalog.html">Мужские очки с диоптриями</a>
+  <a href="womans-polarized-catalog.html">Женские поляризационные очки</a>
+  <a href="polarised-mens-catalog.html">Мужские поляризационные очки</a>
+  <a href="womans-classic-catalog.html">Женские классические очки</a>
+  <a href="steklo-mens-catalog.html">Мужские классические очки</a>
+  <a href="sport-glasses-choose.html">Спортивные очки</a>
+  <a href="childrens-choose.html">Детские очки</a>
+  <a href="Contact-lens-soflens.html">Линзы Soflens</a>
+  <a href="color-lens-hera.html">Цветные линзы Hera</a>
+  <a href="accesuares-for-sunglasses-and-lens.html">Аксессуары</a>
+</div>
+
     </div>
+
+    <a href="color-lens-hera.html">
+      Контактные линзы цветные «Hera»
+    </a>
+
+    <a href="Contact-lens-soflens.html">
+      Контактные линзы «Soflens»
+    </a>
+
+    <a href="accesuares-for-sunglasses-and-lens.html">
+      Аксессуары
+    </a>
+
+    <a href="accesuares-for-sunglasses-and-lens.html#water">
+      Вода для линз
+    </a>
+
   </div>
+</div>
+
   <button type="button" id="basket-toggle" class="basket-toggle" aria-expanded="false" aria-controls="basket-panel">
-    <span aria-hidden="true">🛒</span> Корзина <span id="basket-count" class="basket-count">0</span>
+    <span aria-hidden="true">🛒</span><span id="basket-count" class="basket-count">0</span>
   </button>
   <section id="basket-panel" class="basket-panel" hidden aria-label="Корзина">
     <div class="basket-panel-head">
@@ -71,26 +125,16 @@
 </nav>
       </header>
 
-      <aside class="asidewoman">
-        <a  href="https://maps.app.goo.gl/HhNe84gCzap5n8RT8">
-            <img src="./image/google.jpg" alt="Открыть Google">
-          </a>
-            <a href="https://yandex.ru/maps/-/CDRUnE1z">
-                <img src="./image/yandex map.png" alt="Открыть Яндекс Карты">
-                </a>
-        <a  href="https://wa.me/+79146209617">
-         <img src="./image/watson.jpg" alt="Отправить сообщение в WhatsApp"></a>
-       <a  href="tel:+79146209617"> 
-        <img src="./image/phone.jpg" alt="Позвонить по телефону"></a>
-    </aside>
+      
     <main>   
      <section id="hop">
-            <div class="hop">
-                
+            
+                <div class="new_hop"><h1 class="hfirst">Женские поляризационные солнцезащитные очки</h1>
                 <a class="hopp" href="https://rutube.ru/video/e84efaa202391680fffc6574f880dc6f/" >
                     <img class="video-container" src=".\image\volkanoneo.png" width="280" height="180" alt="Красивая женщина стоит в солнечных очках на фоне двух вулканов" ></a>
+                    
                 </div>
-                <div class=" dropdown"><div class="dropdown-content" > 
+                <div class="dropdown"><div class="dropdown-content" > 
                     <a  href="https://rutube.ru/video/436507b99b4a518c9a5b717706ff5e7c/">Видео об очках с оптикой</a>
                     <a  href="dioptria-woman-catalog.html">Oптические очки для женщин в каталоге</a>
                     <a  href="dioptria-woman-choose.html">Оптические очки для женщин выбирают по лицу.</a>
@@ -123,18 +167,169 @@
         <span class="five">Y</span>
     </p>
     </section> 
+white;
+    <section class="jk-how" aria-labelledby="jk-how-title">
+  <div class="jk-section-heading">
+    <span class="jk-eyebrow">Виртуальная примерка</span>
+    
+  </div>
 
-    <section  id="products"> 
-            
-            <div>
-                <h3 class="hsecond">&nbsp;&nbsp;Программа для выбора Женскиx классическиx солнцезащитныx очков на лице</h3>
+  <div class="jk-how__grid">
+    <article class="jk-step">
+      <span class="jk-step__number">1</span>
+      <div class="jk-step__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><rect x="9" y="12" width="46" height="39" rx="7"/>
+          <circle cx="31" cy="27" r="7"/><path d="M17 45c3-8 9-11 14-11s11 3 15 11"/>
+          <path d="M48 7v17m-7-7 7-7 7 7"/></svg>
+      </div>
+      <h3>Загрузи своё фото</h3>
+      <p>Выберите на устройстве чёткую фотографию лица.</p>
+    </article>
+
+    <article class="jk-step">
+      <span class="jk-step__number">2</span>
+      <div class="jk-step__icon" aria-hidden="true">
+       
+
+  <svg viewBox="0 0 64 64"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <!-- Face -->
+  <circle cx="32" cy="32" r="12"/>
+  <path d="M27 29h.5m9 0h.5"/>
+  <path d="M28 37c2.5 2 5.5 2 8 0"/>
+
+  <!-- Up -->
+  <path d="M32 15V5m-4 4 4-4 4 4"/>
+
+  <!-- Down -->
+  <path d="M32 49v10m-4-4 4 4 4-4"/>
+
+  <!-- Left -->
+  <path d="M15 32H5m4-4-4 4 4 4"/>
+
+  <!-- Right -->
+  <path d="M49 32h10m-4-4 4 4-4 4"/>
+
+</svg>
+  
+      </div>
+      <h3>Отрегулируйте положение</h3>
+      <p>Переместите и измените размер фото , чтобы ваше лицо располагалось в рамки.</p>
+    </article>
+
+    <article class="jk-step">
+      <span class="jk-step__number">3</span>
+      <div class="jk-step__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+  <!-- Original glasses shape, slightly smaller -->
+  <g transform="translate(5 0) scale(0.84 0.84)">
+    <path d="M5 25c0-5 4-8 10-8h10c5 0 8 3 9 7 1-4 4-7 9-7h10c6 0 10 3 10 8v8c0 7-5 12-12 12H41c-6 0-9-4-10-9-1 5-4 9-10 9h-9C8 45 5 40 5 33z"/>
+    <path d="M5 26h29m0 0h25"/>
+  </g>
+
+  <!-- Arrows: more space below glasses -->
+  <path d="M26 55H9m6-6-6 6 6 6" stroke-width="3.5"/>
+  <path d="M38 55h17m-6-6 6 6-6 6" stroke-width="3.5"/>
+
+</svg>
+      </div>
+      <h3>Выберите оправу</h3>
+      <p>Hайдите тот стиль, который вам больше всего нравится.</p>
+    </article>
+     
+  </div>
+  
+</section>
+
+<section class="jn-example-gallery">
+    
+
+    <div class="jn-example-gallery-row">
+
+        <button class="jn-example-gallery-arrow jn-example-gallery-prev"
+                type="button" aria-label="Предыдущие модели">
+            &#10094;
+        </button>
+
+        <div class="jn-example-gallery-track">
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 1">
             </div>
-            <div class="nero"><h2 class="hsecond">Женские классические солнцезащитные очки</h2><p class="ptop">
-                 — это незаменимый аксессуар, который воплощает стиль, утонченность и практичность.
-                 Эти очки давно стали символом безупречного вкуса и элегантности,
-                  оставаясь актуальными вне зависимости от модных трендов.
-                </p>
-                <p class="textMore"id="myDiv"><span class="spanTextMore">Вечная элегантность:</span>
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 2">
+            </div>
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 3">
+            </div>
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 4">
+            </div>
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 5">
+            </div>
+
+            <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 6">
+            </div>
+             <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 6">
+            </div>
+             <div class="jn-example-gallery-card">
+                <img src="image\man-optic.png" alt="Модель очков 6">
+            </div>
+            
+
+        </div>
+
+        <button class="jn-example-gallery-arrow jn-example-gallery-next"
+                type="button" aria-label="Следующие модели">
+            &#10095;
+        </button>
+
+    </div>
+</section>
+<div class="lector">
+    <a href="#glasses-selection" class="lector-button">
+        <span>Перейти к выбору очков</span>
+        <span class="lector-arrow">↓</span>
+    </a>
+</div>
+
+<!-- BLOCK 2: USEFUL TIPS -->
+<section class="jk-tips" aria-labelledby="jk-tips-title">
+  <div class="jk-tips__icon" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path d="M20 27a12 12 0 1 1 24 0c0 5-3 8-6 11-2 2-2 4-2 6H28c0-2 0-4-2-6-3-3-6-6-6-11z"/>
+      <path d="M28 50h8m-7 5h6M32 3v7M9 13l6 6m40-6-6 6M4 32h8m40 0h8"/></svg>
+  </div>
+  <div class="jk-tips__content">
+    <span class="jk-eyebrow">Более качественная виртуальная примерка</span>
+    <h2 id="jk-tips-title">Полезные советы</h2>
+    <p><strong>Смотрите прямо в камеру.</strong> Выберите фотографию, сделанную анфас: ваше лицо должно быть хорошо видно, освещение — качественным и равномерным. Избегайте резких теней, солнцезащитных очков, а также снимков, на которых голова повернута в сторону.</p>
+
+    <div style="display:flex;gap:20px;" id="products"> 
+             
+            <div class="nero">
+              
+              <p class="ptop">&nbsp;"&nbsp; Information about our glasses :<button id= "button-maton" class="button-maton" onclick="changeDisplay()">Прочитать все</button>
+                    
+                    </p>
+                    <p class="textMore"id="myDiv"><span class="spanTextMore">Вечная элегантность:</span>
                        Классические модели солнцезащитных очков для женщин — это, прежде всего, элегантные формы, которые выдержали испытание временем. Вдохновленные иконами стиля прошлого, такие очки, как «кошачий глаз» или «круглые», добавляют образу изысканности и шарма.
                         Они прекрасно подходят для любого возраста и любого случая, будь то прогулка по городу или отдых на пляже.<br>
                         <span class="spanTextMore">Материалы премиум-класса:</span>
@@ -158,50 +353,18 @@
                         Помимо эстетической составляющей, женские классические солнцезащитные очки выполняют важную функцию защиты глаз от вредного солнечного излучения. Качественные линзы обеспечивают надежную защиту от UVA и UVB лучей, предотвращая усталость глаз и сохраняя молодость кожи вокруг глаз. Это делает такие очки не только стильным, но и полезным приобретением.
 
 В итоге, женские классические солнцезащитные очки — это больше, чем просто модный аксессуар. Это выражение стиля, уверенности и заботы о себе. Независимо от тенденций, они остаются вечной классикой,
- которая подчеркнет вашу индивидуальность и станет неотъемлемой частью вашего повседневного образа.</p> 
- <button id="button" class="button" onclick="changeDisplay()">Press for read all</button></div>
+ которая подчеркнет вашу индивидуальность и станет неотъемлемой частью вашего повседневного образа.</p> </div>
+                   
+                    
+                        
+                    
+                  
+                    </div>
+          
+        
+      
+  </div>
 </section>
-                    <section class="padd"><h3 class="footerbig" id="chose">Инструкция по использованию нашей программы.</h3>
-                       <div class="patt">
-                            <div class="divpatt">
-    
-        <img src=".\image\womanlook.webp"><a class="butana butan" href="https://rutube.ru/video/private/9d2e935690d5a5d3021d16a7f1788228/?p=1HdC45VS4WqI5Src9JobGw">Смотреть</a>
-    </div>
-    <div class="textopens divpatt">
-        <img src=".\image\manread.webp">
-        <button class="butan"id="huilo">Читать</button>
-</div>
-</div></div>
-<script>
-document.getElementById("huilo").addEventListener("click", function() {
-    var cranchElement = document.querySelector(".cranch");
-    var button = document.getElementById("huilo");
-
-    // Toggle display between 'block' and 'none'
-    if (cranchElement.style.display === "none" || cranchElement.style.display === "") {
-        cranchElement.style.display = "block";
-        button.textContent = "Не читать";  // Change button text to "No Read"
-    } else {
-        cranchElement.style.display = "none";
-        button.textContent = "Читать";  // Change button text back to "Toggle Text"
-    }
-}); </script>
-<p class="cranch ptop"><br> <span>1.</span>Сначала вы нажимаете кнопку сверху и слева <span>Выбрать файл</span>.В форме под текстом<br>
-    <span>2.</span>Вы выбираете лучшую фотографию в телефоне или компьютере. И открываете эту фотографию.<br>
-    <span>3.</span>Нажмите на кнопку <span>В центр</span> для того, чтобы уменьшить  и отцентровать фото .<br>
-    <span>4.</span>Подстройте своё фото под рамку соответсвующего размера головы нажимая кнопки расположенные под фотографией<br> <span>Больше </span>&nbsp;<span>Меньше </span>&nbsp;<span>Право</span>&nbsp; <span>Лево</span>&nbsp; <span>Ниже</span>&nbsp;<span>Выше</span>&nbsp;.<br>
-    <span> 5.</span> Далее нажимайте <span>Слудущий</span> или <span>Преведущий</span>,чтобы подобрать очки нужного размера и фассона . <br>
-    <span>6.</span> Нажмите кнопку «Выбрать эти очки», чтобы добавить модель в корзину. <br>
-
-        <span>7.</span> Откройте корзину, проверьте заказ и отправьте его через WhatsApp или электронную почту. <br>
-            <span>8.</span> Когда мы освободимся, мы отправим вам сообщение или позвоним, чтобы узнать и уточнить время доставки.<br>
-    Хорошего дня и удачных покупок.<br></p></section>
-
-<section class="blockoverfooter">
-           <div class="facechoose"> 
-            <img class="picturesyoutube"src=".\image\accsesuar2neo.png" alt="accessuars">
-            <a href="accesuares-for-sunglasses-and-lens.html" id="but2" class="but7" >Bыбрать аксессуары</a>
-        </div>
 
 
             <div class="facec">
@@ -209,30 +372,29 @@ document.getElementById("huilo").addEventListener("click", function() {
                 <div id="carousel-container">
   <input class="pp" type="file" id="background-input" accept="image/*" onchange="uploadBackground()">
   <div id="image-container" class="hit">
-                        <img class="carousel-image" id="photo27" src=".\image\womanschoose (1).png" alt="Женские kлассическиe очки — модель 1" loading="lazy" data-model="1">
-                        <img class="carousel-image" id="photo28" src=".\image\womanschoose (2).png" alt="Женские kлассическиe очки — модель 2" loading="lazy" data-model="2">
-                        <img class="carousel-image" id="photo29" src=".\image\womanschoose (3).png" alt="Женские kлассическиe очки — модель 3" loading="lazy" data-model="3">
-                        <img class="carousel-image" id="photo30" src=".\image\womanschoose (4).png" alt="Женские kлассическиe очки — модель 4" loading="lazy" data-model="4">
-                        <img class="carousel-image" id="photo31" src=".\image\womanschoose (5).png" alt="Женские kлассическиe очки — модель 5" loading="lazy" data-model="5">
-                        <img class="carousel-image" id="photo32" src=".\image\womanschoose (6).png" alt="Женские kлассическиe очки — модель 6" loading="lazy" data-model="6">
-                        <img class="carousel-image" id="photo33" src=".\image\womanschoose (7).png" alt="Женские kлассическиe очки — модель 7" loading="lazy" data-model="7">
-                        <img class="carousel-image" id="photo34" src="./image\womanschoose (8).png" alt="Женские kлассическиe очки — модель 8" loading="lazy" data-model="8">
-                        <img class="carousel-image" id="photo35" src="./image\womanschoose (8).png" alt="Женские kлассическиe очки — модель 9" loading="lazy" data-model="9"> 
-                        <img class="carousel-image" id="photo36" src=".\image\womanschoose (10).png" alt="Женские kлассическиe очки — модель 10" loading="lazy" data-model="10">
-                        <img class="carousel-image" id="photo37" src=".\image\womanschoose (11).png" alt="Женские kлассическиe очки — модель 11" loading="lazy" data-model="11">
-                        <img class="carousel-image" id="photo38" src=".\image\womanschoose (12).png" alt="Женские kлассическиe очки — модель 12" loading="lazy" data-model="12">
-                        <img class="carousel-image" id="photo39" src=".\image\womanschoose (13).png" alt="Женские kлассическиe очки — модель 13" loading="lazy" data-model="13">
-                        <img class="carousel-image" id="photo40" src=".\image\womanschoose (14).png" alt="Женские kлассическиe очки — модель 14" loading="lazy" data-model="14">
-                        <img class="carousel-image" id="photo41" src=".\image\womanschoose (15).png" alt="Женские kлассическиe очки — модель 15" loading="lazy" data-model="15">
-                        <img class="carousel-image" id="photo42" src=".\image\womanschoose (16).png" alt="Женские kлассическиe очки — модель 16" loading="lazy" data-model="16">
-                        <img class="carousel-image" id="photo43" src=".\image\womanschoose (17).png" alt="Женские kлассическиe очки — модель 17" loading="lazy" data-model="17">
-                        <img class="carousel-image" id="photo44" src=".\image\womanschoose (18).png" alt="Женские kлассическиe очки — модель 18" loading="lazy" data-model="18">
-                        <img class="carousel-image" id="photo45" src=".\image\womanschoose (19).png" alt="Женские kлассическиe очки — модель 19" loading="lazy" data-model="19">
-                        <img class="carousel-image" id="photo46" src=".\image\womanschoose (20).png" alt="Женские kлассическиe очки — модель 20" loading="lazy" data-model="20">
-                        <img class="carousel-image" id="photo47" src=".\image\womanschoose (21).png" alt="Женские kлассическиe очки — модель 21" loading="lazy" data-model="21">
-                        <img class="carousel-image" id="photo48" src=".\image\womanschoose (22).png" alt="Женские kлассическиe очки — модель 22" loading="lazy" data-model="22">
+                        <img class="carousel-image" id="photo1" src="./image/womanschoose (1).png" alt="Женские поляризованные очки — модель 1" loading="lazy" data-model="1">
+                        <img class="carousel-image" id="photo2" src="./image/womanschoose (2).png" alt="Женские поляризованные очки — модель 2" loading="lazy" data-model="2">
+                        <img class="carousel-image" id="photo3" src="./image/womanschoose (3).png" alt="Женские поляризованные очки — модель 3" loading="lazy" data-model="3">
+                        <img class="carousel-image" id="photo4" src="./image/womanschoose (4).png" alt="Женские поляризованные очки — модель 4" loading="lazy" data-model="4">
+                        <img class="carousel-image" id="photo5" src="./image/womanschoose (5).png" alt="Женские поляризованные очки — модель 5" loading="lazy" data-model="5">
+                        <img class="carousel-image" id="photo6" src="./image/womanschoose (6).png" alt="Женские поляризованные очки — модель 6" loading="lazy" data-model="6">
+                        <img class="carousel-image" id="photo7" src="./image/womanschoose (7).png" alt="Женские поляризованные очки — модель 7" loading="lazy" data-model="7">
+                        <img class="carousel-image" id="photo8" src="./image/womanschoose (8).png" alt="Женские поляризованные очки — модель 8" loading="lazy" data-model="8">
+                        <img class="carousel-image" id="photo9" src="./image/womanschoose (9).png" alt="Женские поляризованные очки — модель 9" loading="lazy" data-model="9">
+                        <img class="carousel-image" id="photo10" src="./image/womanschoose (10).png" alt="Женские поляризованные очки — модель 10" loading="lazy" data-model="10">
+                        <img class="carousel-image" id="photo11" src="./image/womanschoose (11).png" alt="Женские поляризованные очки — модель 11" loading="lazy" data-model="11">
+                        <img class="carousel-image" id="photo12" src="./image/womanschoose (12).png" alt="Женские поляризованные очки — модель 12" loading="lazy" data-model="12">
+                        <img class="carousel-image" id="photo13" src="./image/womanschoose (13).png" alt="Женские поляризованные очки — модель 13" loading="lazy" data-model="13">
+                        <img class="carousel-image" id="photo14" src="./image/womanschoose (14).png" alt="Женские поляризованные очки — модель 14" loading="lazy" data-model="14">
+                        <img class="carousel-image" id="photo15" src="./image/womanschoose (15).png" alt="Женские поляризованные очки — модель 15" loading="lazy" data-model="15">
+                        <img class="carousel-image" id="photo16" src="./image/womanschoose (16).png" alt="Женские поляризованные очки — модель 16" loading="lazy" data-model="16">
+                        <img class="carousel-image" id="photo17" src="./image/womanschoose (17).png" alt="Женские поляризованные очки — модель 17" loading="lazy" data-model="17">
+                        <img class="carousel-image" id="photo18" src="./image/womanschoose (18).png" alt="Женские поляризованные очки — модель 18" loading="lazy" data-model="18">
+                        <img class="carousel-image" id="photo19" src="./image/womanschoose (19).png" alt="Женские поляризованные очки — модель 19" loading="lazy" data-model="19">
+                        <img class="carousel-image" id="photo20" src="./image/womanschoose (20).png" alt="Женские поляризованные очки — модель 20" loading="lazy" data-model="20">
+                        <img class="carousel-image" id="photo21" src="./image/womanschoose (21).png" alt="Женские поляризованные очки — модель 21" loading="lazy" data-model="21">
+                        <img class="carousel-image" id="photo22" src="./image/womanschoose (22).png" alt="Женские поляризованные очки — модель 22" loading="lazy" data-model="22">
                         
-
   </div>
   <div class="choose-product-area">
     <button type="button" id="choose-current-button" class="choose-current-button">Выбрать эти очки</button>
@@ -241,7 +403,9 @@ document.getElementById("huilo").addEventListener("click", function() {
 </div>
                     <div style="text-align:center;margin-top:10px;">
                         <div class="nextbut"><button class="prev" id="prevBtn" onclick="changeSlide(-1)">Предыдущий</button>
-                          <a id="meme" class="meme" href="#basket-toggle"><img class="peme" src=".\image\basket.png"> </a>
+                          <a id="meme" class="meme" href="#basket-panel">
+    Откройте <br>корзину
+</a>
                         <button class="next" id="nextBtn" onclick="changeSlide(1)">Следующий</button></div>
                         <button class="up" id="up" onclick="moveBackground('up')">Вверх</button>
                         <button class="down" id="down" onclick="moveBackground('down')">Вниз</button>
@@ -280,7 +444,7 @@ document.getElementById("huilo").addEventListener("click", function() {
                 &nbsp;&nbsp;<br>Вы можете сделать это проще,
                 Отправьте нам сообщение по указанному номеру телефона 
 и там, напишите  номер очков.<br>
-                  &nbsp;&nbsp;Для этого нажмите кнопку  ниже</div>
+                  &nbsp;&nbsp;Для этого нажмите кнопку ниже</div>
             <div id="telegram-widget">
                 <a href="tel:+79146209617" target="phone">
                   <img src=".\image\phone.jpg" alt="Telegram Logo">

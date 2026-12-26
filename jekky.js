@@ -102,3 +102,55 @@
         prev.addEventListener('click', () => moveGallery(-1));
     });
 })();
+
+
+document.querySelectorAll('.dropdown').forEach(menu => {
+
+  const button = menu.querySelector('.mane');
+  const submenus = menu.querySelectorAll('.submenu');
+
+  // Open and close main menu
+  button.addEventListener('click', () => {
+
+    menu.classList.toggle('open');
+
+    button.setAttribute(
+      'aria-expanded',
+      menu.classList.contains('open')
+    );
+
+  });
+
+  // Open and close submenu
+  submenus.forEach(submenu => {
+
+    const title = submenu.querySelector('.submenu-title');
+
+    title.addEventListener('click', event => {
+
+      event.preventDefault();
+
+      submenu.classList.toggle('open');
+
+    });
+
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', event => {
+
+    if (!menu.contains(event.target)) {
+
+      menu.classList.remove('open');
+
+      button.setAttribute('aria-expanded', 'false');
+
+      submenus.forEach(submenu => {
+        submenu.classList.remove('open');
+      });
+
+    }
+
+  });
+
+});
