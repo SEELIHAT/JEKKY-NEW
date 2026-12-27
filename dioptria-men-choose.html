@@ -325,7 +325,7 @@ white;
              
             <div class="nero">
               
-              <p class="ptop">&nbsp;"&nbsp; Information about our glasses :<button id= "button-maton" class="button-maton" onclick="changeDisplay()">Прочитать все</button>
+              <p class="ptop">&nbsp;"&nbsp; Информация о представленных очках :<button id= "button-maton" class="button-maton" onclick="changeDisplay()">Прочитать все</button>
                     
                     </p><p class="textMore"id="myDiv">
                        <br> <span class="spanTextMore">Удобство и мгновенный доступ>:</span>
@@ -400,12 +400,32 @@ white;
                         <img class="carousel-image" id="photo24" src="./image/vs8899 (24).png" alt="Готовые оптические очки для мужчин — модель 24" loading="lazy" data-model="24">
                         <img class="carousel-image" id="photo25" src="./image/vs8899 (25).png" alt="Готовые оптические очки для мужчин — модель 25" loading="lazy" data-model="25">
                         <img class="carousel-image" id="photo26" src="./image/vs8899 (26).png" alt="Готовые оптические очки для мужчин — модель 26" loading="lazy" data-model="26">
-  </div>
+  </div> 
   <div class="choose-product-area">
     <button type="button" id="choose-current-button" class="choose-current-button">Выбрать эти очки</button>
     <span id="choose-feedback" role="status" aria-live="polite"></span>
   </div>
-</div>
+</div><table class="custom-tables">
+    <tr>
+      <td>
+        <select class="number-selected" name="number">
+          <option value="-6">-6</option>
+          <option value="-5">-5</option>
+          <option value="-4">-4</option>
+          <option value="-3">-3</option>
+          <option value="-2">-2</option>
+          <option value="-1">-1</option>
+          <option value="0" selected>▼+-</option>
+          <option value="1">+1</option>
+          <option value="2">+2</option>
+          <option value="3">+3</option>
+          <option value="4">+4</option>
+          <option value="5">+5</option>
+          <option value="6">+6</option>
+        </select>
+      </td>
+    </tr>
+  </table> 
                     <div style="text-align:center;margin-top:10px;">
                         <div class="nextbut"><button class="prev" id="prevBtn" onclick="changeSlide(-1)">Предыдущий</button>
                           <a id="meme" class="meme" href="#basket-panel">
@@ -418,7 +438,8 @@ white;
                         <button class="right" id="right" onclick="moveBackground('right')">Hаправо</button>
     
                     </div>
-    
+  
+                
                     <div style="text-align:center;margin-top:20px;"><button class="less" id="less"
                             onclick="moveBackground('less')">Меньше</button>
     
