@@ -9,9 +9,9 @@ declare(strict_types=1);
 return [
     'host' => 'smtp.gmail.com',
     'port' => 587,
-    'username' => 'etumanov77@gmail.com',
+    'username' => '',
     'password' => 'oucqtpylrbjlwibw', // ENTER YOUR 16-CHARACTER GOOGLE APP PASSWORD HERE
-    'from_email' => 'etumanov77@gmail.com',
+    'from_email' => '',
     'from_name' => 'Jekky Optics',
-    'to_email' => 'djonic77@mail.ru',
+    'to_email' => '',
 ];

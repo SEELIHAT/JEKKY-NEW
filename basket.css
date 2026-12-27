@@ -97,3 +97,39 @@ button.buttt{cursor:pointer}
     }
 }
 
+.custom-tables {
+      border-collapse: collapse;
+    }
+
+    .custom-tables td {
+      padding: 0;
+    }
+
+    .number-selected {
+      width: 90px;
+      padding: 6px 28px 6px 10px;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      color: #24292f;
+      background-color: #ffffff;
+      border: 1px solid #8c959f;
+      border-radius: 6px;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%2324292f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .number-selected:hover {
+      border-color: #0969da;
+    }
+
+    .number-selected:focus {
+      outline: none;
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.2);
+    }
+
