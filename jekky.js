@@ -154,3 +154,33 @@ document.querySelectorAll('.dropdown').forEach(menu => {
   });
 
 });
+
+
+document.querySelectorAll(".nevercontent").forEach(function (menu) {
+
+    const image = menu.querySelector("img");
+
+    image.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        // Close other menus
+        document.querySelectorAll(".nevercontent.active").forEach(function (other) {
+            if (other !== menu) {
+                other.classList.remove("active");
+            }
+        });
+
+        // Open or close clicked menu
+        menu.classList.toggle("active");
+    });
+
+});
+
+// Close menu when clicking outside
+document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nevercontent")) {
+        document.querySelectorAll(".nevercontent.active").forEach(function (menu) {
+            menu.classList.remove("active");
+        });
+    }
+});
