@@ -411,3 +411,61 @@ img { max-width: 100%; }
     min-height: 32px;
   }
 }
+.lens-menu {
+    position: relative;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+  }
+
+  .lens-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #17334a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .lens-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+
+  .lens-dropdown a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 16px; /* Desktop font size */
+    color: #17334a;
+    text-decoration: none;
+  }
+
+  .lens-dropdown a:hover {
+    background-color: #f0ece4;
+  }
+
+  /* Show on desktop hover and mobile tap/focus */
+  .lens-menu:hover .lens-dropdown,
+  .lens-menu:focus-within .lens-dropdown {
+    display: block;
+  }
+
+  /* Screens less than 900px (Phones & Tablets) */
+  @media screen and (max-width: 900px) {
+    .lens-dropdown {
+      min-width: 120px;
+    }
+
+    .lens-dropdown a {
+      font-size: 13px; /* Smaller font size on mobile */
+      padding: 8px 10px;
+    }
+  }
