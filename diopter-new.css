@@ -1,0 +1,30 @@
+/* Diopter selector additions — loaded only on the six optical/lens pages. */
+.number-selected {
+  min-height: 38px;
+  min-width: 88px;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid #b9a58c;
+  border-radius: 8px;
+  background-color: #fffdf9;
+  color: #17334a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.number-selected:focus {
+  outline: 2px solid #b38b52;
+  outline-offset: 2px;
+}
+.number-selected.diopter-invalid {
+  border-color: #c62828;
+  box-shadow: 0 0 0 2px #c6282820;
+}
+.diopter-warning {
+  display: block;
+  max-width: 230px;
+  margin: 5px auto 0;
+  color: #b3261e;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 700;
+}
